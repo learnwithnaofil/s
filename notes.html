@@ -2,14 +2,15 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IT Subject Notes | LearnWithNaofil</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efe6">
+  <title>B.Sc. IT Academic Hub | LearnWithNaofil</title>
 
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
+    rel="stylesheet">
 
   <style>
     :root {
@@ -18,14 +19,14 @@
       --ink: #151515;
       --ink-soft: #3b3b3b;
       --muted: #6f6a61;
-      --paper: rgba(255, 255, 255, 0.74);
-      --border: rgba(21, 21, 21, 0.10);
+      --paper: rgba(255, 255, 255, .74);
+      --border: rgba(21, 21, 21, .10);
       --gold: #b98239;
       --gold-2: #e3bd7c;
       --teal: #1f8a8a;
       --blue: #2563eb;
-      --shadow: 0 26px 80px rgba(30, 24, 16, 0.12);
-      --shadow-soft: 0 16px 48px rgba(30, 24, 16, 0.08);
+      --shadow: 0 26px 80px rgba(30, 24, 16, .12);
+      --shadow-soft: 0 16px 48px rgba(30, 24, 16, .08);
       --radius: 28px;
       --max: 1180px;
     }
@@ -45,10 +46,27 @@
       font-family: 'Inter', sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 10% 0%, rgba(227, 189, 124, 0.22), transparent 34%),
-        radial-gradient(circle at 90% 12%, rgba(31, 138, 138, 0.12), transparent 32%),
+        radial-gradient(circle at 10% 0%, rgba(227, 189, 124, .22), transparent 34%),
+        radial-gradient(circle at 90% 12%, rgba(31, 138, 138, .12), transparent 32%),
         linear-gradient(135deg, var(--bg), var(--bg-2));
       overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
     }
 
     .container {
@@ -61,8 +79,8 @@
       position: fixed;
       inset: 0;
       z-index: 1;
-      opacity: 0.055;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: .055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     .cursor-glow {
@@ -73,11 +91,11 @@
       width: 360px;
       height: 360px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(185, 130, 57, 0.14), transparent 62%);
+      background: radial-gradient(circle, rgba(185, 130, 57, .14), transparent 62%);
       transform: translate(-50%, -50%);
       z-index: 2;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transition: opacity .25s;
     }
 
     .progress-bar {
@@ -85,13 +103,13 @@
       top: 0;
       left: 0;
       height: 3px;
-      width: 0%;
+      width: 0;
       z-index: 9999;
       background: linear-gradient(90deg, var(--gold), var(--teal), var(--blue));
     }
 
-    main,
-    header {
+    header,
+    main {
       position: relative;
       z-index: 3;
     }
@@ -102,14 +120,14 @@
       left: 0;
       width: 100%;
       z-index: 3000;
-      transition: 0.28s ease;
+      transition: .28s;
     }
 
     .brand-bar.scrolled {
-      background: rgba(255, 250, 242, 0.82);
+      background: rgba(255, 250, 242, .88);
       backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 12px 32px rgba(30, 24, 16, 0.07);
+      box-shadow: 0 12px 32px rgba(30, 24, 16, .07);
     }
 
     .brand-content {
@@ -117,18 +135,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
-   .logo-area {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: var(--ink);
-}
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
 
     .logo-mark {
-      position: relative;
       width: 48px;
       height: 48px;
       border-radius: 17px;
@@ -136,51 +153,59 @@
       place-items: center;
       color: #fff;
       background: linear-gradient(135deg, var(--ink), #3a2b1f 54%, var(--gold));
-      box-shadow: 0 14px 30px rgba(21, 21, 21, 0.16);
-      font-family: 'Space Grotesk', sans-serif;
+      box-shadow: 0 14px 30px rgba(21, 21, 21, .16);
+      font-family: 'Space Grotesk';
       font-weight: 800;
-      overflow: hidden;
     }
 
-    .logo-mark::after {
-      content: "";
-      position: absolute;
-      inset: -40% auto auto -40%;
-      width: 60%;
-      height: 160%;
-      background: rgba(255, 255, 255, 0.28);
-      transform: rotate(28deg);
-      animation: shine 6s ease-in-out infinite;
+    .logo-text strong {
+      display: block;
+      font-size: 1.02rem;
+      letter-spacing: -.03em;
     }
 
-    @keyframes shine {
-
-      0%,
-      55% {
-        transform: translateX(-120%) rotate(28deg);
-      }
-
-      75%,
-      100% {
-        transform: translateX(430%) rotate(28deg);
-      }
+    .logo-text span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .74rem;
+      font-weight: 600;
     }
 
-.logo-text strong {
-  display: block;
-  color: var(--ink);
-  font-size: 1.02rem;
-  letter-spacing: -0.03em;
-}
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .48);
+      box-shadow: 0 12px 36px rgba(30, 24, 16, .05);
+    }
 
-.logo-text span {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.74rem;
-  font-weight: 600;
-}
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: .88rem;
+      font-weight: 800;
+      transition: .22s;
+      white-space: nowrap;
+    }
 
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: var(--ink);
+    }
+
+    .nav-action,
     .page-pill {
       display: inline-flex;
       align-items: center;
@@ -190,8 +215,30 @@
       border-radius: 999px;
       background: var(--ink);
       color: #fff;
+      text-decoration: none;
       font-weight: 800;
-      box-shadow: 0 16px 34px rgba(21, 21, 21, 0.16);
+      box-shadow: 0 16px 34px rgba(21, 21, 21, .16);
+      white-space: nowrap;
+    }
+
+    .nav-action {
+      transition: .25s;
+    }
+
+    .nav-action:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, var(--ink), var(--gold));
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .56);
+      color: var(--ink);
+      font-size: 1.12rem;
     }
 
     .hero {
@@ -216,7 +263,7 @@
       height: 330px;
       top: 13%;
       right: 8%;
-      background: radial-gradient(circle, rgba(227, 189, 124, 0.34), transparent 68%);
+      background: radial-gradient(circle, rgba(227, 189, 124, .34), transparent 68%);
     }
 
     .hero-blob.two {
@@ -224,7 +271,7 @@
       height: 260px;
       bottom: 8%;
       left: 4%;
-      background: radial-gradient(circle, rgba(31, 138, 138, 0.20), transparent 66%);
+      background: radial-gradient(circle, rgba(31, 138, 138, .20), transparent 66%);
       animation-delay: -4s;
     }
 
@@ -242,24 +289,28 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(310px, 0.95fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(310px, .95fr);
       gap: 44px;
       align-items: center;
     }
 
-    .eyebrow {
+    .eyebrow,
+    .kicker {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 22px;
       padding: 10px 14px;
       border: 1px solid var(--border);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, .58);
       color: var(--ink-soft);
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: .84rem;
       box-shadow: var(--shadow-soft);
+    }
+
+    .eyebrow {
+      margin-bottom: 22px;
     }
 
     .eyebrow i {
@@ -270,8 +321,8 @@
       max-width: 820px;
       font-family: 'Playfair Display', serif;
       font-size: clamp(3rem, 7.4vw, 6.6rem);
-      line-height: 0.91;
-      letter-spacing: -0.075em;
+      line-height: .91;
+      letter-spacing: -.075em;
     }
 
     h1 .soft {
@@ -295,8 +346,6 @@
     }
 
     .btn {
-      position: relative;
-      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -307,15 +356,14 @@
       border: 1px solid transparent;
       text-decoration: none;
       font-weight: 900;
-      cursor: pointer;
-      transition: 0.28s ease;
+      transition: .28s;
       white-space: nowrap;
     }
 
     .btn-primary {
       background: var(--ink);
       color: #fff;
-      box-shadow: 0 18px 40px rgba(21, 21, 21, 0.18);
+      box-shadow: 0 18px 40px rgba(21, 21, 21, .18);
     }
 
     .btn-primary:hover {
@@ -325,7 +373,7 @@
 
     .btn-outline {
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.54);
+      background: rgba(255, 255, 255, .54);
       border-color: var(--border);
     }
 
@@ -333,6 +381,12 @@
       border-color: var(--gold);
       transform: translateY(-4px);
       box-shadow: var(--shadow-soft);
+    }
+
+    .btn.sm {
+      min-height: 40px;
+      padding: 0 15px;
+      font-size: .83rem;
     }
 
     .surface {
@@ -350,9 +404,9 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at var(--x, 50%) var(--y, 0%), rgba(185, 130, 57, 0.18), transparent 30%);
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 0%), rgba(185, 130, 57, .15), transparent 30%);
       opacity: 0;
-      transition: opacity 0.24s ease;
+      transition: opacity .24s;
     }
 
     .surface:hover::before {
@@ -362,7 +416,7 @@
     .dashboard {
       padding: 24px;
       border-radius: 36px;
-      background: rgba(255, 255, 255, 0.50);
+      background: rgba(255, 255, 255, .50);
       box-shadow: var(--shadow);
     }
 
@@ -372,11 +426,9 @@
       border-radius: 28px;
       color: #fff;
       background:
-        radial-gradient(circle at 85% 16%, rgba(227, 189, 124, 0.38), transparent 30%),
-        radial-gradient(circle at 10% 90%, rgba(31, 138, 138, 0.28), transparent 30%),
+        radial-gradient(circle at 85% 16%, rgba(227, 189, 124, .38), transparent 30%),
+        radial-gradient(circle at 10% 90%, rgba(31, 138, 138, .28), transparent 30%),
         linear-gradient(160deg, #1b1b1b, #2b2017 54%, #8a6230);
-      position: relative;
-      overflow: hidden;
     }
 
     .dash-pill {
@@ -385,12 +437,11 @@
       gap: 8px;
       padding: 8px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      font-size: 0.78rem;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .15);
+      font-size: .78rem;
       font-weight: 800;
-      margin-right: 8px;
-      margin-bottom: 8px;
+      margin: 0 8px 8px 0;
     }
 
     .dash-title {
@@ -398,13 +449,13 @@
       font-family: 'Playfair Display', serif;
       font-size: 2.4rem;
       line-height: 1;
-      letter-spacing: -0.05em;
+      letter-spacing: -.05em;
     }
 
     .dash-sub {
       max-width: 390px;
       margin-top: 12px;
-      color: rgba(255, 255, 255, 0.74);
+      color: rgba(255, 255, 255, .74);
       line-height: 1.65;
     }
 
@@ -418,21 +469,21 @@
     .mini-stat {
       padding: 16px;
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .13);
     }
 
     .mini-stat strong {
       display: block;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Space Grotesk';
       font-size: 1.55rem;
     }
 
     .mini-stat span {
       display: block;
       margin-top: 8px;
-      color: rgba(255, 255, 255, 0.72);
-      font-size: 0.78rem;
+      color: rgba(255, 255, 255, .72);
+      font-size: .78rem;
       font-weight: 800;
     }
 
@@ -447,18 +498,11 @@
     }
 
     .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
       margin-bottom: 14px;
       padding: 8px 13px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.52);
       color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.10em;
+      font-size: .78rem;
+      letter-spacing: .10em;
       text-transform: uppercase;
     }
 
@@ -468,14 +512,14 @@
       height: 8px;
       border-radius: 50%;
       background: var(--gold);
-      box-shadow: 0 0 0 5px rgba(185, 130, 57, 0.13);
+      box-shadow: 0 0 0 5px rgba(185, 130, 57, .13);
     }
 
     .section-title {
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.15rem, 4.8vw, 4rem);
       line-height: 1.04;
-      letter-spacing: -0.04em;
+      letter-spacing: -.04em;
     }
 
     .text-gradient {
@@ -490,6 +534,12 @@
       color: var(--muted);
       font-size: 1.02rem;
       line-height: 1.8;
+    }
+
+    /* Academic Library */
+
+    .library-scope {
+      scroll-margin-top: 100px;
     }
 
     .notes-toolbar {
@@ -508,7 +558,7 @@
       padding: 0 18px;
       border: 1px solid var(--border);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, .58);
       box-shadow: var(--shadow-soft);
     }
 
@@ -536,17 +586,72 @@
       padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, .58);
       color: var(--ink-soft);
+      font-size: .85rem;
       font-weight: 900;
-      cursor: pointer;
-      transition: 0.24s ease;
+      transition: .24s;
     }
 
     .chip:hover,
     .chip.active {
       color: #fff;
       background: var(--ink);
+    }
+
+    .library-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 28px 0 20px;
+    }
+
+    .library-toolbar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+    }
+
+    .library-toolbar p {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-top: 5px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin: 22px 0 26px;
+      min-height: 35px;
+    }
+
+    .breadcrumb:empty {
+      display: none;
+    }
+
+    .breadcrumb button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 800;
+    }
+
+    .breadcrumb button:hover {
+      color: var(--gold);
+    }
+
+    .breadcrumb .current {
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .breadcrumb i {
+      color: var(--gold);
+      font-size: .72rem;
     }
 
     .notes-grid {
@@ -558,14 +663,14 @@
     .note-card {
       display: flex;
       flex-direction: column;
-      min-height: 420px;
+      min-height: 260px;
       padding: 24px;
-      transition: 0.32s ease;
+      transition: .32s;
     }
 
     .note-card:hover {
-      transform: translateY(-9px);
-      border-color: rgba(185, 130, 57, 0.28);
+      transform: translateY(-8px);
+      border-color: rgba(185, 130, 57, .28);
       box-shadow: var(--shadow);
     }
 
@@ -584,34 +689,35 @@
       place-items: center;
       color: #fff;
       background: linear-gradient(135deg, var(--ink), var(--gold));
-      box-shadow: 0 16px 30px rgba(21, 21, 21, 0.12);
+      box-shadow: 0 16px 30px rgba(21, 21, 21, .12);
       font-size: 1.2rem;
+      flex-shrink: 0;
     }
 
     .note-badge {
       padding: 8px 10px;
       border-radius: 999px;
-      background: rgba(185, 130, 57, 0.10);
+      background: rgba(185, 130, 57, .10);
       color: #8a5b20;
-      border: 1px solid rgba(185, 130, 57, 0.14);
-      font-size: 0.74rem;
+      border: 1px solid rgba(185, 130, 57, .14);
+      font-size: .72rem;
       font-weight: 900;
-      white-space: nowrap;
+      text-align: center;
     }
 
     .note-card h3 {
       margin-top: 22px;
       font-family: 'Playfair Display', serif;
-      font-size: 1.76rem;
-      line-height: 1.05;
-      letter-spacing: -0.045em;
+      font-size: 1.65rem;
+      line-height: 1.08;
+      letter-spacing: -.045em;
     }
 
     .note-card p {
       margin-top: 11px;
       color: var(--muted);
       line-height: 1.72;
-      font-size: 0.96rem;
+      font-size: .93rem;
     }
 
     .topic-list {
@@ -624,10 +730,10 @@
     .topic-list span {
       padding: 7px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.58);
+      background: rgba(255, 255, 255, .58);
       border: 1px solid var(--border);
       color: var(--ink-soft);
-      font-size: 0.76rem;
+      font-size: .74rem;
       font-weight: 800;
     }
 
@@ -642,41 +748,274 @@
     .meta-box {
       padding: 12px;
       border-radius: 17px;
-      background: rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, .52);
       border: 1px solid var(--border);
     }
 
     .meta-box small {
       display: block;
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: .68rem;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: .07em;
     }
 
     .meta-box strong {
       display: block;
       margin-top: 5px;
       color: var(--ink);
-      font-size: 0.9rem;
+      font-size: .84rem;
     }
 
     .note-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
+      gap: 10px;
+      margin-top: 17px;
+    }
+
+    .note-actions .btn {
+      min-width: 0;
+      font-size: .82rem;
+      padding: 0 10px;
     }
 
     .empty-state {
       display: none;
-      padding: 34px;
+      padding: 40px 25px;
       text-align: center;
+      margin-top: 15px;
     }
 
     .empty-state.show {
       display: block;
+    }
+
+    .empty-state i {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .back-row {
+      margin-bottom: 20px;
+    }
+
+    .back-row .btn {
+      min-height: 42px;
+    }
+
+    .subject-panel {
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    .subject-head {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .subject-head h3 {
+      margin-top: 12px;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      line-height: 1.05;
+    }
+
+    .subject-head p {
+      margin-top: 10px;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .subject-head .note-icon {
+      width: 66px;
+      height: 66px;
+      font-size: 1.4rem;
+    }
+
+    .subject-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .resource-tabs {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 15px;
+    }
+
+    .resource-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 43px;
+      padding: 0 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .55);
+      color: var(--ink-soft);
+      font-size: .82rem;
+      font-weight: 900;
+      transition: .2s;
+    }
+
+    .resource-tab:hover,
+    .resource-tab.active {
+      color: #fff;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .resource-tab .count {
+      display: grid;
+      place-items: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: rgba(185, 130, 57, .17);
+      color: var(--gold);
+      font-size: .68rem;
+    }
+
+    .resource-tab.active .count {
+      background: rgba(255, 255, 255, .18);
+      color: #fff;
+    }
+
+    .resource-content {
+      padding-top: 23px;
+    }
+
+    .resource-intro {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: .9rem;
+      margin-bottom: 17px;
+    }
+
+    .res-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .res-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      background: rgba(255, 255, 255, .48);
+      transition: .2s;
+    }
+
+    .res-item:hover {
+      border-color: rgba(185, 130, 57, .35);
+      background: rgba(255, 255, 255, .78);
+    }
+
+    .res-info {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .res-info>i {
+      color: var(--gold);
+      font-size: 1.3rem;
+    }
+
+    .res-info strong {
+      display: block;
+      font-size: .92rem;
+      word-break: break-word;
+    }
+
+    .res-info small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.5;
+    }
+
+    .res-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .res-actions .btn {
+      min-height: 38px;
+      padding: 0 13px;
+      font-size: .77rem;
+    }
+
+    .exam-group {
+      margin-top: 25px;
+    }
+
+    .exam-group:first-child {
+      margin-top: 0;
+    }
+
+    .exam-group h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 13px;
+    }
+
+    .exam-year {
+      display: inline-block;
+      margin-left: 8px;
+      font: 800 .7rem 'Inter';
+      color: #8a5b20;
+      background: rgba(185, 130, 57, .12);
+      padding: 5px 9px;
+      border-radius: 99px;
+      vertical-align: middle;
+    }
+
+    .resource-empty {
+      padding: 35px 20px;
+      border: 1px dashed rgba(21, 21, 21, .18);
+      border-radius: 20px;
+      text-align: center;
+      background: rgba(255, 255, 255, .32);
+    }
+
+    .resource-empty i {
+      color: var(--gold);
+      font-size: 1.8rem;
+    }
+
+    .resource-empty h4 {
+      margin-top: 12px;
+      font-size: 1rem;
+    }
+
+    .resource-empty p {
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.6;
+      margin-top: 7px;
     }
 
     .study-path {
@@ -685,8 +1024,8 @@
       color: #fff;
       border-radius: 36px;
       background:
-        radial-gradient(circle at 12% 10%, rgba(227, 189, 124, 0.38), transparent 32%),
-        radial-gradient(circle at 90% 75%, rgba(31, 138, 138, 0.32), transparent 32%),
+        radial-gradient(circle at 12% 10%, rgba(227, 189, 124, .38), transparent 32%),
+        radial-gradient(circle at 90% 75%, rgba(31, 138, 138, .32), transparent 32%),
         linear-gradient(135deg, #141414, #2a2118);
       box-shadow: var(--shadow);
     }
@@ -695,13 +1034,13 @@
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.15rem, 4.8vw, 4rem);
       line-height: 1;
-      letter-spacing: -0.06em;
+      letter-spacing: -.06em;
     }
 
     .study-path p {
       max-width: 760px;
       margin-top: 16px;
-      color: rgba(255, 255, 255, 0.76);
+      color: rgba(255, 255, 255, .76);
       line-height: 1.75;
     }
 
@@ -716,8 +1055,8 @@
       min-height: 142px;
       padding: 16px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .13);
     }
 
     .path-step strong {
@@ -726,15 +1065,15 @@
       display: grid;
       place-items: center;
       border-radius: 13px;
-      background: rgba(255, 255, 255, 0.15);
-      font-family: 'Space Grotesk', sans-serif;
+      background: rgba(255, 255, 255, .15);
+      font-family: 'Space Grotesk';
     }
 
     .path-step span {
       display: block;
       margin-top: 16px;
-      color: rgba(255, 255, 255, 0.86);
-      font-size: 0.9rem;
+      color: rgba(255, 255, 255, .86);
+      font-size: .9rem;
       font-weight: 900;
       line-height: 1.35;
     }
@@ -746,11 +1085,11 @@
       display: grid;
       place-items: center;
       padding: 18px;
-      background: rgba(17, 24, 39, 0.42);
+      background: rgba(17, 24, 39, .55);
       backdrop-filter: blur(12px);
       opacity: 0;
       pointer-events: none;
-      transition: 0.24s ease;
+      transition: .24s;
     }
 
     .modal.show {
@@ -759,12 +1098,12 @@
     }
 
     .modal-card {
-      width: min(820px, 100%);
-      max-height: 86vh;
+      width: min(900px, 100%);
+      max-height: 90vh;
       overflow: auto;
-      border-radius: 34px;
+      border-radius: 30px;
       background: #fffdf8;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .28);
     }
 
     .modal-head {
@@ -772,27 +1111,28 @@
       top: 0;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 18px;
-      padding: 22px;
+      padding: 20px 23px;
       border-bottom: 1px solid var(--border);
-      background: rgba(255, 253, 248, 0.88);
+      background: rgba(255, 253, 248, .94);
       backdrop-filter: blur(14px);
+      z-index: 2;
     }
 
     .modal-head h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      letter-spacing: -0.05em;
+      font-size: 1.5rem;
+      margin-top: 8px;
     }
 
     .close-modal {
-      width: 44px;
-      height: 44px;
+      width: 43px;
+      height: 43px;
+      flex-shrink: 0;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.64);
-      cursor: pointer;
-      transition: 0.22s ease;
+      border-radius: 15px;
+      background: #fff;
     }
 
     .close-modal:hover {
@@ -801,34 +1141,29 @@
     }
 
     .modal-body {
-      padding: 24px;
+      padding: 18px;
     }
 
-    .preview-box {
-      padding: 22px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.56);
-      border: 1px solid var(--border);
+    .pdf-frame {
+      width: 100%;
+      height: 72vh;
+      border: 0;
+      border-radius: 12px;
+      background: #eee;
     }
 
-    .preview-box p,
-    .preview-box li {
+    .preview-message {
+      padding: 35px 15px;
+      text-align: center;
       color: var(--muted);
       line-height: 1.7;
-    }
-
-    .preview-box ul {
-      display: grid;
-      gap: 10px;
-      padding-left: 18px;
-      margin-top: 14px;
     }
 
     .footer-text {
       padding: 30px 0;
       text-align: center;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: .92rem;
       font-weight: 700;
     }
 
@@ -848,6 +1183,45 @@
 
       .path-steps {
         grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media(max-width:980px) {
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-action {
+        display: none;
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: 78px 0 auto 0;
+        min-height: calc(100vh - 78px);
+        border-radius: 0;
+        border-inline: 0;
+        border-bottom: 0;
+        background: rgba(255, 250, 242, .97);
+        backdrop-filter: blur(18px);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        transform: translateX(100%);
+        transition: .3s;
+      }
+
+      .nav-links.open {
+        transform: translateX(0);
+      }
+
+      .nav-links a {
+        height: 54px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, .62);
       }
     }
 
@@ -877,8 +1251,7 @@
         grid-template-columns: 1fr;
       }
 
-      .hero-buttons .btn,
-      .note-actions .btn {
+      .hero-buttons .btn {
         width: 100%;
       }
 
@@ -887,156 +1260,88 @@
       .study-path {
         border-radius: 24px;
       }
+
+      .subject-panel {
+        padding: 20px;
+      }
+
+      .subject-head {
+        flex-direction: column;
+      }
+
+      .res-item {
+        align-items: stretch;
+      }
+
+      .res-actions {
+        width: 100%;
+      }
+
+      .res-actions .btn {
+        flex: 1;
+      }
+
+      .resource-tab {
+        flex: 1 1 calc(50% - 8px);
+        justify-content: center;
+      }
+
+      .library-toolbar {
+        align-items: flex-start;
+      }
+
+      .search-box {
+        border-radius: 18px;
+      }
+
+      .modal-body {
+        padding: 10px;
+      }
+
+      .pdf-frame {
+        height: 68vh;
+      }
     }
-body.menu-open {
-  overflow: hidden;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  list-style: none;
-  padding: 6px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.48);
-  box-shadow: 0 12px 36px rgba(30, 24, 16, 0.05);
-}
-
-.nav-links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 38px;
-  padding: 0 13px;
-  border-radius: 999px;
-  text-decoration: none;
-  color: var(--ink-soft);
-  font-size: 0.88rem;
-  font-weight: 800;
-  transition: 0.22s ease;
-  white-space: nowrap;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: #fff;
-  background: var(--ink);
-}
-
-.nav-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  text-decoration: none;
-  font-weight: 800;
-  box-shadow: 0 16px 34px rgba(21, 21, 21, 0.16);
-  transition: 0.25s ease;
-  white-space: nowrap;
-}
-
-.nav-action:hover {
-  transform: translateY(-3px);
-  background: linear-gradient(135deg, var(--ink), var(--gold));
-}
-
-.menu-toggle {
-  display: none;
-  width: 46px;
-  height: 46px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.56);
-  color: var(--ink);
-  cursor: pointer;
-  font-size: 1.12rem;
-}
-
-@media(max-width:980px) {
-  .menu-toggle {
-    display: grid;
-    place-items: center;
-  }
-
-  .nav-action {
-    display: none;
-  }
-
-  .nav-links {
-    position: fixed;
-    inset: 78px 0 auto 0;
-    min-height: calc(100vh - 78px);
-    border-radius: 0;
-    border-inline: 0;
-    border-bottom: 0;
-    background: rgba(255, 250, 242, 0.97);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: none;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    transform: translateX(100%);
-    transition: 0.3s ease;
-  }
-
-  .nav-links.open {
-    transform: translateX(0);
-  }
-
-  .nav-links a {
-    height: 54px;
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.62);
-  }
-}
-a {
-  color: inherit;
-}
   </style>
 </head>
 
 <body>
+
   <div class="noise"></div>
-<div class="cursor-glow" id="cursorGlow"></div>
-<div class="progress-bar" id="progressBar"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="progress-bar" id="progressBar"></div>
 
-<div class="brand-bar" id="brandBar">
-  <div class="container brand-content">
-    <a href="index.html" class="logo-area" aria-label="LearnWithNaofil Home" style="text-decoration:none;">
-      <div class="logo-mark">LN</div>
-      <div class="logo-text">
-        <strong>LearnWithNaofil</strong>
-        <span>IT Educator • Digital Mentor</span>
-      </div>
-    </a>
+  <!-- NAVIGATION -->
+  <div class="brand-bar" id="brandBar">
+    <div class="container brand-content">
 
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html#home">Home</a></li>
-      <li><a href="notes.html" class="active">Notes</a></li>
-      <li><a href="academic-template.html">Templates</a></li>
-      <li><a href="utility-software.html">Software</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
+      <a href="index.html" class="logo-area">
+        <div class="logo-mark">LN</div>
+        <div class="logo-text">
+          <strong>LearnWithNaofil</strong>
+          <span>IT Educator • Digital Mentor</span>
+        </div>
+      </a>
 
-    <a href="index.html#contact" class="nav-action">
-      <i class="fa-solid fa-paper-plane"></i> Connect
-    </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="notes.html" class="active">Notes</a></li>
+        <li><a href="academic-template.html">Templates</a></li>
+        <li><a href="utility-software.html">Software</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <i class="fa-solid fa-bars"></i>
-    </button>
+      <a href="index.html#contact" class="nav-action">
+        <i class="fa-solid fa-paper-plane"></i> Connect
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
   </div>
-</div>
 
+  <!-- HERO -->
   <header class="hero">
     <span class="hero-blob one"></span>
     <span class="hero-blob two"></span>
@@ -1044,26 +1349,27 @@ a {
     <div class="container hero-grid">
       <div>
         <div class="eyebrow">
-          <i class="fa-solid fa-sparkles"></i>
-          IT Subject Notes
+          <i class="fa-solid fa-graduation-cap"></i>
+          University of Mumbai • B.Sc. IT
         </div>
 
-        <h1>Study IT subjects with <span class="soft">clear</span> notes.</h1>
+        <h1>
+          Your complete <span class="soft">IT academic</span> resource hub.
+        </h1>
 
         <p class="hero-desc">
-          A clean notes hub for students to view, revise and download subject-wise notes. Designed for beginner-friendly
-          learning, exam preparation and practical understanding.
+          Explore semester-wise academic resources for B.Sc. IT.
+          Access official syllabi, study notes, practical journals,
+          assignments and previous year question papers, organized
+          according to your academic year, semester and subject.
         </p>
 
         <div class="hero-buttons">
-          <a href="#notes" class="btn btn-primary">
-            <i class="fa-solid fa-book-open"></i>
-            Explore Notes
+          <a href="#academicLibrary" class="btn btn-primary">
+            <i class="fa-solid fa-book-open"></i> Explore Academics
           </a>
-
           <a href="#studyPath" class="btn btn-outline">
-            <i class="fa-solid fa-route"></i>
-            Study Path
+            <i class="fa-solid fa-route"></i> Academic Journey
           </a>
         </div>
       </div>
@@ -1075,24 +1381,25 @@ a {
             <span class="dash-pill"><i class="fa-solid fa-download"></i> Downloadable</span>
           </div>
 
-          <h2 class="dash-title">One place for IT learning.</h2>
+          <h2 class="dash-title">B.Sc. IT Academic Library.</h2>
 
           <p class="dash-sub">
-            Select a subject, view topic preview and download notes for offline revision.
+            One organized destination for all six semesters,
+            subjects and academic resources.
           </p>
 
           <div class="mini-stats">
             <div class="mini-stat">
+              <strong>03</strong>
+              <span>Academic Years</span>
+            </div>
+            <div class="mini-stat">
               <strong>06</strong>
-              <span>Subject Categories</span>
+              <span>Semesters</span>
             </div>
             <div class="mini-stat">
-              <strong>30+</strong>
-              <span>Core Topics</span>
-            </div>
-            <div class="mini-stat">
-              <strong>2</strong>
-              <span>Actions Per Subject</span>
+              <strong>04</strong>
+              <span>Resource Types</span>
             </div>
           </div>
         </div>
@@ -1103,424 +1410,3126 @@ a {
   <main>
     <section class="notes-section" id="notes">
       <div class="container">
+
         <div class="section-head">
-          <div class="kicker">Subject Library</div>
+          <div class="kicker">B.Sc. IT Academic Library</div>
 
           <h2 class="section-title">
-            Choose your subject and get <span class="text-gradient">view + download</span> access.
+            Your semester-wise <span class="text-gradient">learning destination.</span>
           </h2>
 
           <p class="section-subtitle">
-            Use search and filters to quickly find notes. Replace sample PDF links with your actual PDF links.
+            Select your academic year, semester and subject.
+            Everything you need for learning and examination preparation
+            is organized in one place.
           </p>
         </div>
 
-        <div class="notes-toolbar">
-          <label class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" id="noteSearch" placeholder="Search subject or topic..." />
-          </label>
+        <div class="library-scope" id="academicLibrary">
 
-          <div class="chips">
-            <button class="chip active" data-filter="all">All</button>
-            <button class="chip" data-filter="programming">Programming</button>
-            <button class="chip" data-filter="core">Core CS</button>
-            <button class="chip" data-filter="web">Web</button>
-            <button class="chip" data-filter="database">Database</button>
-            <button class="chip" data-filter="basics">Basics</button>
+          <!-- SEARCH AND FILTER -->
+          <div class="notes-toolbar">
+            <label class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="search" id="noteSearch" placeholder="Search subject, semester or resource...">
+            </label>
+
+            <div class="chips" id="yearFilters">
+              <button class="chip active" data-year="all">All Years</button>
+              <button class="chip" data-year="FY">FY</button>
+              <button class="chip" data-year="SY">SY</button>
+              <button class="chip" data-year="TY">TY</button>
+            </div>
           </div>
-        </div>
 
-        <div class="notes-grid" id="notesGrid">
+          <!-- BREADCRUMB -->
+          <div class="breadcrumb" id="breadcrumb"></div>
 
-          <article class="surface note-card" data-category="core" data-title="Data Structures"
-            data-keywords="array stack queue linked list tree graph sorting searching algorithm">
-            <div class="note-head">
-              <div class="note-icon"><i class="fa-solid fa-diagram-project"></i></div>
-              <span class="note-badge">Core CS</span>
+          <!-- LIBRARY HEADING -->
+          <div class="library-toolbar">
+            <div>
+              <h3 id="libraryTitle">Select Your Academic Year</h3>
+              <p id="librarySubtitle">Choose FY, SY or TY to explore the semesters.</p>
             </div>
 
-            <h3>Data Structures</h3>
-            <p>Understand arrays, stacks, queues, linked lists, trees, graphs and searching/sorting concepts.</p>
+            <span class="note-badge" id="libraryCount">03 Academic Years</span>
+          </div>
 
-            <div class="topic-list">
-              <span>Arrays</span><span>Stack</span><span>Queue</span><span>Linked List</span><span>Trees</span>
-            </div>
+          <!-- DYNAMIC CONTENT -->
+          <div class="notes-grid" id="notesGrid"></div>
 
-            <div class="note-meta">
-              <div class="meta-box"><small>Level</small><strong>Beginner to Exam</strong></div>
-              <div class="meta-box"><small>Format</small><strong>PDF Notes</strong></div>
-            </div>
-
-            <div class="note-actions">
-              <button class="btn btn-primary" onclick="openPreview('ds')"><i class="fa-solid fa-eye"></i> View</button>
-              <a class="btn btn-outline" href="assets/notes/data-structures.pdf" download><i
-                  class="fa-solid fa-download"></i> Download</a>
-            </div>
-          </article>
-
-          <article class="surface note-card" data-category="programming" data-title="Python Programming"
-            data-keywords="python variables loops functions list tuple dictionary oop">
-            <div class="note-head">
-              <div class="note-icon"><i class="fa-brands fa-python"></i></div>
-              <span class="note-badge">Programming</span>
-            </div>
-
-            <h3>Python Programming</h3>
-            <p>Learn Python syntax, variables, loops, functions, data structures and basic object-oriented programming.
-            </p>
-
-            <div class="topic-list">
-              <span>Variables</span><span>Loops</span><span>Functions</span><span>Lists</span><span>OOP</span>
-            </div>
-
-            <div class="note-meta">
-              <div class="meta-box"><small>Level</small><strong>Zero to Practical</strong></div>
-              <div class="meta-box"><small>Format</small><strong>PDF Notes</strong></div>
-            </div>
-
-            <div class="note-actions">
-              <button class="btn btn-primary" onclick="openPreview('python')"><i class="fa-solid fa-eye"></i>
-                View</button>
-              <a class="btn btn-outline" href="assets/templates/python-programming.pdf" download><i
-                  class="fa-solid fa-download"></i> Download</a>
-            </div>
-          </article>
-
-          <article class="surface note-card" data-category="core" data-title="Operating Systems"
-            data-keywords="operating system process memory scheduling deadlock file system">
-            <div class="note-head">
-              <div class="note-icon"><i class="fa-solid fa-microchip"></i></div>
-              <span class="note-badge">Core CS</span>
-            </div>
-
-            <h3>Operating Systems</h3>
-            <p>Study process management, CPU scheduling, memory management, deadlock and file systems.</p>
-
-            <div class="topic-list">
-              <span>Process</span><span>Scheduling</span><span>Memory</span><span>Deadlock</span><span>Files</span>
-            </div>
-
-            <div class="note-meta">
-              <div class="meta-box"><small>Level</small><strong>Conceptual</strong></div>
-              <div class="meta-box"><small>Format</small><strong>PDF Notes</strong></div>
-            </div>
-
-            <div class="note-actions">
-              <button class="btn btn-primary" onclick="openPreview('os')"><i class="fa-solid fa-eye"></i> View</button>
-              <a class="btn btn-outline" href="assets/notes/operating-systems.pdf" download><i
-                  class="fa-solid fa-download"></i> Download</a>
-            </div>
-          </article>
-
-          <article class="surface note-card" data-category="web" data-title="Web Designing"
-            data-keywords="html css javascript responsive dom frontend">
-            <div class="note-head">
-              <div class="note-icon"><i class="fa-solid fa-code"></i></div>
-              <span class="note-badge">Web</span>
-            </div>
-
-            <h3>Web Designing</h3>
-            <p>Build strong basics in HTML, CSS, JavaScript, responsive design and DOM manipulation.</p>
-
-            <div class="topic-list">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>DOM</span><span>Responsive</span>
-            </div>
-
-            <div class="note-meta">
-              <div class="meta-box"><small>Level</small><strong>Practical</strong></div>
-              <div class="meta-box"><small>Format</small><strong>PDF Notes</strong></div>
-            </div>
-
-            <div class="note-actions">
-              <button class="btn btn-primary" onclick="openPreview('web')"><i class="fa-solid fa-eye"></i> View</button>
-              <a class="btn btn-outline" href="assets/templates/web-designing-practical.pdf" download><i
-                  class="fa-solid fa-download"></i> Download</a>
-            </div>
-          </article>
-
-          <article class="surface note-card" data-category="database" data-title="DBMS"
-            data-keywords="database sql er model normalization keys joins transaction">
-            <div class="note-head">
-              <div class="note-icon"><i class="fa-solid fa-database"></i></div>
-              <span class="note-badge">Database</span>
-            </div>
-
-            <h3>DBMS</h3>
-            <p>Learn ER model, relational model, keys, normalization, SQL queries, joins and transactions.</p>
-
-            <div class="topic-list">
-              <span>ER Model</span><span>Keys</span><span>SQL</span><span>Joins</span><span>Normalization</span>
-            </div>
-
-            <div class="note-meta">
-              <div class="meta-box"><small>Level</small><strong>Exam Focused</strong></div>
-              <div class="meta-box"><small>Format</small><strong>PDF Notes</strong></div>
-            </div>
-
-            <div class="note-actions">
-              <button class="btn btn-primary" onclick="openPreview('dbms')"><i class="fa-solid fa-eye"></i>
-                View</button>
-              <a class="btn btn-outline" href="assets/notes/dbms.pdf" download><i class="fa-solid fa-download"></i>
-                Download</a>
-            </div>
-          </article>
-
-          <article class="surface note-card" data-category="basics" data-title="Computer Basics"
-            data-keywords="computer input output memory hardware software binary algorithm flowchart">
-            <div class="note-head">
-              <div class="note-icon"><i class="fa-solid fa-computer"></i></div>
-              <span class="note-badge">Basics</span>
-            </div>
-
-            <h3>Computer Basics</h3>
-            <p>Start from IPO cycle, hardware, software, memory units, binary system, algorithms and flowcharts.</p>
-
-            <div class="topic-list">
-              <span>IPO</span><span>Memory</span><span>Binary</span><span>Algorithm</span><span>Flowchart</span>
-            </div>
-
-            <div class="note-meta">
-              <div class="meta-box"><small>Level</small><strong>Foundation</strong></div>
-              <div class="meta-box"><small>Format</small><strong>PDF Notes</strong></div>
-            </div>
-
-            <div class="note-actions">
-              <button class="btn btn-primary" onclick="openPreview('basics')"><i class="fa-solid fa-eye"></i>
-                View</button>
-              <a class="btn btn-outline" href="assets/notes/computer-basics.pdf" download><i
-                  class="fa-solid fa-download"></i> Download</a>
-            </div>
-          </article>
+          <!-- EMPTY STATE -->
+          <div class="surface empty-state" id="emptyState">
+            <i class="fa-solid fa-folder-open"></i>
+            <h3>No matching resources found</h3>
+            <p>Try another search term or select a different academic year.</p>
+          </div>
 
         </div>
 
-        <div class="surface empty-state" id="emptyState">
-          <h3>No notes found</h3>
-          <p>Try searching by subject name or topic name.</p>
-        </div>
-
+        <!-- STUDY PATH -->
         <div class="study-path" id="studyPath">
-          <h2>Smart Study Path for students.</h2>
+          <h2>Your academic journey.</h2>
           <p>
-            Students can follow this learning order instead of randomly downloading notes.
+            Follow a structured academic journey from the first year
+            to the final year of B.Sc. Information Technology.
           </p>
 
           <div class="path-steps">
-            <div class="path-step"><strong>01</strong><span>Computer Basics</span></div>
-            <div class="path-step"><strong>02</strong><span>Python Programming</span></div>
-            <div class="path-step"><strong>03</strong><span>Web Designing</span></div>
-            <div class="path-step"><strong>04</strong><span>DBMS</span></div>
-            <div class="path-step"><strong>05</strong><span>Data Structures</span></div>
-            <div class="path-step"><strong>06</strong><span>Operating Systems</span></div>
+            <div class="path-step"><strong>01</strong><span>FY – Semester I</span></div>
+            <div class="path-step"><strong>02</strong><span>FY – Semester II</span></div>
+            <div class="path-step"><strong>03</strong><span>SY – Semester III</span></div>
+            <div class="path-step"><strong>04</strong><span>SY – Semester IV</span></div>
+            <div class="path-step"><strong>05</strong><span>TY – Semester V</span></div>
+            <div class="path-step"><strong>06</strong><span>TY – Semester VI</span></div>
           </div>
         </div>
 
         <p class="footer-text">
-          © <span id="year"></span> LearnWithNaofil — IT Subject Notes Library
+          © <span id="year"></span> LearnWithNaofil — B.Sc. IT Academic Library
         </p>
+
       </div>
     </section>
   </main>
 
+  <!-- RESOURCE PREVIEW MODAL -->
   <div class="modal" id="previewModal">
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="kicker" id="modalKicker">Subject Preview</div>
-          <h3 id="modalTitle">Subject Notes</h3>
+          <div class="kicker" id="modalKicker">Resource Preview</div>
+          <h3 id="modalTitle">Document Preview</h3>
         </div>
-
-        <button class="close-modal" onclick="closePreview()">
+        <button class="close-modal" id="closeModal" aria-label="Close preview">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="modal-body">
-        <div class="preview-box">
-          <p id="modalDescription"></p>
-          <ul id="modalTopics"></ul>
-        </div>
-      </div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
   <script>
-    const notesData = {
-      ds: {
-        title: "Data Structures",
-        kicker: "Core Computer Science",
-        description: "These notes explain data organization from arrays to tree and graph concepts.",
-        topics: ["Arrays", "Stack", "Queue", "Linked List", "Trees", "Graphs", "Sorting", "Searching"]
+    /* =========================================================
+       1. ACADEMIC DATA
+       EDIT THIS SECTION TO ADD OR UPDATE SUBJECTS AND FILES.
+       The sample subjects are illustrative, not an official
+       University of Mumbai semester-wise subject mapping.
+    ========================================================= */
+
+    const academicData = {
+      FY: {
+        label: "First Year",
+        icon: "fa-seedling",
+        description: "Build your foundation in Information Technology.",
+        semesters: {
+          I: {
+            label: "Semester I",
+            code: "SEM I",
+            subjects: [
+
+              // 1. Programming with C
+              {
+                id: "1011111",
+                code: "1011111",
+                name: "Programming with C",
+                category: "MAJOR-Programming",
+                icon: "fa-code",
+                description: "Introduction to structured programming using C language and fundamental programming concepts.",
+                topics: ["Introduction to C", "Variables", "Data Types", "Operators", "Conditional Statements", "Loops", "Arrays", "Functions", "Pointers"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1011111-programming-with-c.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Programming with C – Complete Notes",
+                    file: "assets/notes/1011111-programming-with-c.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Programming with C – Complete Practical Journal",
+                    file: "assets/practicals/1011111-programming-with-c.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Programming with C – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1011111-programming-with-c.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+              // 2. Database Management Systems
+              {
+                id: "1011112",
+                code: "1011112",
+                name: "Database Management Systems",
+                category: "MAJOR-Database",
+                icon: "fa-database",
+                description: "Understanding database concepts, database design, relational models and SQL.",
+                topics: ["Introduction to DBMS", "Database Architecture", "ER Model", "Relational Model", "Normalization", "SQL"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1011112-dbms.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Database Management Systems – Complete Notes",
+                    file: "assets/notes/1011112-dbms.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "DBMS – Complete Practical Journal",
+                    file: "assets/practicals/1011112-dbms.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "DBMS – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1011112-dbms.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+              // 3. Practical I
+              {
+                id: "1011113",
+                code: "1011113",
+                name: "Practical I (Programming with C & DBMS)",
+                category: "MAJOR-Practical",
+                icon: "fa-laptop-code",
+                description: "Hands-on implementation of C programming concepts and database management operations.",
+                topics: ["C Programming Exercises", "Algorithms", "Flowcharts", "SQL Commands", "Database Creation", "Query Execution"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1011113-practical-1.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Practical I – Reference Notes",
+                    file: "assets/notes/1011113-practical-1.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Practical I – Complete Journal (C & DBMS)",
+                    file: "assets/practicals/1011113-practical-1.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Practical I – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1011113-practical-1.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },// 4. Combinational and Sequential Design
+              {
+                id: "1011411",
+                code: "1011411",
+                name: "Combinational and Sequential Design",
+                category: "SEC-Electronics",
+                icon: "fa-microchip",
+                description: "Study of digital logic circuits, Boolean algebra and sequential circuit design.",
+                topics: ["Number Systems", "Boolean Algebra", "Logic Gates", "Combinational Circuits", "Flip-Flops", "Counters", "Registers"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1011411-combinational-sequential-design.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Combinational and Sequential Design – Complete Notes",
+                    file: "assets/notes/1011411-combinational-sequential-design.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Combinational and Sequential Design – Practical Journal",
+                    file: "assets/practicals/1011411-combinational-sequential-design.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Combinational and Sequential Design – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1011411-combinational-sequential-design.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+              // 5. Office Tools for Data Management
+              {
+                id: "1011412",
+                code: "1011412",
+                name: "SEC-Office Tools for Data Management",
+                category: "IT Skills",
+                icon: "fa-file-excel",
+                description: "Using office productivity tools for data entry, spreadsheet operations and information management.",
+                topics: ["MS Word", "MS Excel", "Data Entry", "Formulas", "Functions", "Charts", "Data Management"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1011412-office-tools.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Office Tools for Data Management – Complete Notes",
+                    file: "assets/notes/1011412-office-tools.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Office Tools for Data Management – Practical Journal",
+                    file: "assets/practicals/1011412-office-tools.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Office Tools for Data Management – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1011412-office-tools.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+              // 6. Basics of Fintech (2)
+              {
+                id: "1201311",
+                code: "1201311",
+                name: "Basics of Fintech (2)",
+                category: "OE-FinTech",
+                icon: "fa-wallet",
+                description: "Understanding financial technology, digital payments and modern financial services.",
+                topics: ["Introduction to FinTech", "Digital Banking", "UPI", "Digital Payments", "Blockchain", "Financial Technology"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1201311-basics-of-fintech.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Basics of FinTech – Complete Notes",
+                    file: "assets/notes/1201311-basics-of-fintech.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Basics of FinTech – Practical / Assignment",
+                    file: "assets/practicals/1201311-basics-of-fintech.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Basics of FinTech – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1201311-basics-of-fintech.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+              // 7. Marketing Mix I
+              {
+                id: "1281311",
+                code: "1281311",
+                name: "Marketing Mix I",
+                category: "OE - Commerce",
+                icon: "fa-chart-line",
+                description: "Introduction to marketing concepts, marketing mix and business strategies.",
+                topics: ["Marketing Fundamentals", "4Ps of Marketing", "Product", "Price", "Place", "Promotion"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1281311-marketing-mix-1.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Marketing Mix I – Complete Notes",
+                    file: "assets/notes/1281311-marketing-mix-1.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Marketing Mix I – Practical / Assignment",
+                    file: "assets/practicals/1281311-marketing-mix-1.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Marketing Mix I – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1281311-marketing-mix-1.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+
+
+              // 8. Introduction to Communication Skills
+              {
+                id: "2511511",
+                code: "2511511",
+                name: "Introduction to Communication Skills (B.Sc)",
+                category: "AEC-Communication",
+                icon: "fa-comments",
+                description: "Developing effective verbal, non-verbal and professional communication skills.",
+                topics: ["Communication Process", "Verbal Communication", "Non-Verbal Communication", "Listening Skills", "Writing Skills", "Presentation Skills"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2511511-communication-skills.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Communication Skills – Complete Notes",
+                    file: "assets/notes/2511511-communication-skills.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Communication Skills – Practical / Assignment",
+                    file: "assets/practicals/2511511-communication-skills.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Communication Skills – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2511511-communication-skills.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+              // 9. Indian Knowledge System
+              {
+                id: "2531511",
+                code: "2531511",
+                name: "Indian Knowledge System",
+                category: "IKS",
+                icon: "fa-book-open",
+                description: "Introduction to India's traditional knowledge, heritage, scientific contributions and intellectual traditions.",
+                topics: ["Introduction to IKS", "Indian Heritage", "Ancient Mathematics", "Indian Science", "Traditional Knowledge", "Cultural Contributions"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2531511-indian-knowledge-system.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Indian Knowledge System – Complete Notes",
+                    file: "assets/notes/2531511-indian-knowledge-system.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Indian Knowledge System – Assignment",
+                    file: "assets/practicals/2531511-indian-knowledge-system.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Indian Knowledge System – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2531511-indian-knowledge-system.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 10. National Service Scheme
+              {
+                id: "2521612",
+                code: "2521612",
+                name: "National Service Scheme",
+                category: "CC-Social Responsibility",
+                icon: "fa-hands-helping",
+                description: "Promoting social responsibility, community engagement, citizenship and volunteer activities.",
+                topics: ["Introduction to NSS", "Community Service", "Social Awareness", "National Integration", "Volunteer Activities", "Youth Development"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2521612-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "National Service Scheme – Complete Notes",
+                    file: "assets/notes/2521612-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "National Service Scheme – Activity Journal",
+                    file: "assets/practicals/2521612-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "National Service Scheme – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2521612-national-service-scheme.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 11. Environmental Management & Sustainable Development - I
+              {
+                id: "2541516",
+                code: "2541516",
+                name: "Environmental Management & Sustainable Development - I",
+                category: "OE-Environment",
+                icon: "fa-leaf",
+                description: "Understanding environmental issues, resource conservation and sustainable development principles.",
+                topics: ["Environment", "Ecosystem", "Natural Resources", "Biodiversity", "Pollution", "Environmental Management", "Sustainable Development"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2541516-environmental-management.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Environmental Management & Sustainable Development – Complete Notes",
+                    file: "assets/notes/2541516-environmental-management.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Environmental Management – Assignment / Activity",
+                    file: "assets/practicals/2541516-environmental-management.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Environmental Management – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2541516-environmental-management.pdf",
+                    type: "PDF"
+                  }]
+                }
+              }
+
+            ]
+          },
+
+          II: {
+            label: "Semester II",
+            code: "SEM II",
+            subjects: [
+
+              // 1. OOPs with C++
+              {
+                id: "1012111",
+                code: "1012111",
+                name: "OOPs with C++",
+                category: "MAJOR-Programming",
+                icon: "fa-code",
+                description: "Understanding object-oriented programming concepts and implementing them using C++.",
+                topics: ["OOP Concepts", "Classes", "Objects", "Constructors", "Inheritance", "Polymorphism", "Encapsulation", "Function Overloading"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1012111-oops-cpp.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "OOPs with C++ – Complete Notes",
+                    file: "assets/notes/1012111-oops-cpp.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "OOPs with C++ – Complete Practical Journal",
+                    file: "assets/practicals/1012111-oops-cpp.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "OOPs with C++ – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1012111-oops-cpp.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 2. Web Designing
+              {
+                id: "1012112",
+                code: "1012112",
+                name: "Web Designing",
+                category: "MAJOR-Web Development",
+                icon: "fa-globe",
+                description: "Introduction to website creation, web technologies and front-end development fundamentals.",
+                topics: ["Internet Basics", "HTML", "CSS", "Web Page Structure", "Hyperlinks", "Tables", "Forms", "Responsive Design"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1012112-web-designing.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Web Designing – Complete Notes",
+                    file: "assets/notes/1012112-web-designing.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Web Designing – Complete Practical Journal",
+                    file: "assets/practicals/1012112-web-designing.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Web Designing – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1012112-web-designing.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 3. Practical II
+              {
+                id: "1012113",
+                code: "1012113",
+                name: "Practical II (OOPs and Web Designing)",
+                category: "MAJOR-Practical",
+                icon: "fa-laptop-code",
+                description: "Practical implementation of object-oriented programming using C++ and website development using web technologies.",
+                topics: ["C++ Programming", "Classes and Objects", "Inheritance", "HTML", "CSS", "Web Page Development", "Forms"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1012113-practical-2.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Practical II – Reference Notes",
+                    file: "assets/notes/1012113-practical-2.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Practical II – Complete Journal (OOPs and Web Designing)",
+                    file: "assets/practicals/1012113-practical-2.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Practical II – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1012113-practical-2.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+              // 1. Basic Electronics
+              {
+                id: "1032211",
+                code: "1032211",
+                name: "Basic Electronics",
+                category: "MINOR(Physics)",
+                icon: "fa-microchip",
+                description: "Introduction to electronic components, circuits and fundamental electronic principles.",
+                topics: ["Semiconductor Devices", "Diodes", "Transistors", "Rectifiers", "Amplifiers", "Electronic Circuits"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1032211-basic-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Basic Electronics – Complete Notes",
+                    file: "assets/notes/1032211-basic-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Basic Electronics – Practical Journal",
+                    file: "assets/practicals/1032211-basic-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Basic Electronics – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1032211-basic-electronics.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 2. Principles and Practices of Management
+              {
+                id: "1172311",
+                code: "1172311",
+                name: "Principles and Practices of Management",
+                category: "OE-Commerce",
+                icon: "fa-briefcase",
+                description: "Understanding management principles, organizational functions and business administration practices.",
+                topics: ["Introduction to Management", "Planning", "Organizing", "Staffing", "Directing", "Controlling", "Management Theories"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1172311-principles-management.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Principles and Practices of Management – Complete Notes",
+                    file: "assets/notes/1172311-principles-management.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Principles and Practices of Management – Assignment",
+                    file: "assets/practicals/1172311-principles-management.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Principles and Practices of Management – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1172311-principles-management.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 3. Leadership Management
+              {
+                id: "1282312",
+                code: "1282312",
+                name: "Leadership Management",
+                category: "OE-Commerce",
+                icon: "fa-users",
+                description: "Developing leadership abilities, team management skills and effective decision-making.",
+                topics: ["Leadership Concepts", "Leadership Styles", "Team Building", "Motivation", "Decision Making", "Conflict Management"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1282312-leadership-management.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Leadership Management – Complete Notes",
+                    file: "assets/notes/1282312-leadership-management.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Leadership Management – Assignment",
+                    file: "assets/practicals/1282312-leadership-management.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Leadership Management – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1282312-leadership-management.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 4. Hindi Bhasha - Kaushal Ke Aadhaar
+              {
+                id: "2512517",
+                code: "2512517",
+                name: "Hindi Bhasha - Kaushal Ke Aadhaar",
+                category: "AECC-Language",
+                icon: "fa-language",
+                description: "Developing Hindi language proficiency, communication abilities and practical language skills.",
+                topics: ["Hindi Language", "Reading Skills", "Writing Skills", "Grammar", "Communication Skills", "Vocabulary"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2512517-hindi-bhasha.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Hindi Bhasha – Complete Notes",
+                    file: "assets/notes/2512517-hindi-bhasha.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Hindi Bhasha – Activities / Assignment",
+                    file: "assets/practicals/2512517-hindi-bhasha.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Hindi Bhasha – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2512517-hindi-bhasha.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 5. Environmental Management & Sustainable Development - II
+              {
+                id: "2542511",
+                code: "2542511",
+                name: "Environmental Management & Sustainable Development - II",
+                category: "VEC-Environment",
+                icon: "fa-leaf",
+                description: "Exploring environmental management, sustainability practices and responsible resource utilization.",
+                topics: ["Environmental Management", "Sustainable Development", "Climate Change", "Environmental Policies", "Waste Management", "Conservation"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2542511-environmental-management-2.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Environmental Management & Sustainable Development II – Complete Notes",
+                    file: "assets/notes/2542511-environmental-management-2.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Environmental Management – Assignment / Activity",
+                    file: "assets/practicals/2542511-environmental-management-2.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Environmental Management II – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2542511-environmental-management-2.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 6. National Service Scheme
+              {
+                id: "2522611",
+                code: "2522611",
+                name: "National Service Scheme (Leadership and Community Engagement)",
+                category: "CC-Social Responsibility",
+                icon: "fa-hands-helping",
+                description: "Building leadership, social responsibility and community engagement through NSS activities.",
+                topics: ["NSS Introduction", "Leadership Development", "Community Engagement", "Social Awareness", "Volunteer Activities", "Community Development"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2522611-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "National Service Scheme – Complete Notes",
+                    file: "assets/notes/2522611-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "NSS – Leadership and Community Engagement Activity Journal",
+                    file: "assets/practicals/2522611-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "National Service Scheme – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2522611-national-service-scheme.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              
+
+              // 10. Assembly Language Programming
+              {
+                id: "1012411",
+                code: "1012411",
+                name: "Assembly Language Programming",
+                category: "SEC-Computer Architecture",
+                icon: "fa-microchip",
+                description: "Introduction to low-level programming, processor instructions and assembly language concepts.",
+                topics: ["Machine Language", "Assembly Language", "Registers", "Instruction Set", "Addressing Modes", "Memory", "8086 Architecture"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1012411-assembly-language.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Assembly Language Programming – Complete Notes",
+                    file: "assets/notes/1012411-assembly-language.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Assembly Language Programming – Practical Journal",
+                    file: "assets/practicals/1012411-assembly-language.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Assembly Language Programming – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1012411-assembly-language.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 11. Web Programming
+              {
+                id: "1012412",
+                code: "1012412",
+                name: "Web Programming",
+                category: "SEC-Web Development",
+                icon: "fa-code",
+                description: "Understanding dynamic web applications, client-server communication and server-side programming.",
+                topics: ["JavaScript", "DOM", "Client-Server Architecture", "PHP", "Forms Processing", "Sessions", "Database Connectivity"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1012412-web-programming.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Web Programming – Complete Notes",
+                    file: "assets/notes/1012412-web-programming.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Web Programming – Complete Practical Journal",
+                    file: "assets/practicals/1012412-web-programming.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Web Programming – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1012412-web-programming.pdf",
+                    type: "PDF"
+                  }]
+                }
+              }
+
+            ]
+          }
+        }
       },
-      python: {
-        title: "Python Programming",
-        kicker: "Programming Foundation",
-        description: "These notes teach Python from zero level with examples and practical coding patterns.",
-        topics: ["Variables", "Data Types", "Operators", "Conditions", "Loops", "Functions", "Lists", "OOP"]
+
+      SY: {
+        label: "Second Year",
+        icon: "fa-laptop-code",
+        description: "Develop programming, analytical and system-level skills.",
+        semesters: {
+          III: {
+            label: "Semester III",
+            code: "SEM III",
+            subjects: [
+
+              // 1. Python Programming
+              {
+                id: "1013111",
+                code: "1013111",
+                name: "Python Programming",
+                category: "MAJOR-Programming",
+                icon: "fa-code",
+                description: "Introduction to Python programming, problem-solving techniques and application development.",
+                topics: ["Python Basics", "Variables", "Data Types", "Operators", "Conditional Statements", "Loops", "Functions", "Lists", "Tuples", "Dictionaries", "File Handling"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1013111-python-programming.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Python Programming – Complete Notes",
+                    file: "assets/notes/1013111-python-programming.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Python Programming – Complete Practical Journal",
+                    file: "assets/practicals/1013111-python-programming.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Python Programming – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1013111-python-programming.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 2. Data Structures
+              {
+                id: "1013112",
+                code: "1013112",
+                name: "Data Structures",
+                category: "MAJOR-Computer Science",
+                icon: "fa-diagram-project",
+                description: "Study of data organization, storage, processing and efficient problem-solving techniques.",
+                topics: ["Introduction to Data Structures", "Arrays", "Linked Lists", "Stacks", "Queues", "Trees", "Graphs", "Searching", "Sorting"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1013112-data-structures.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Data Structures – Complete Notes",
+                    file: "assets/notes/1013112-data-structures.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Data Structures – Complete Practical Journal",
+                    file: "assets/practicals/1013112-data-structures.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Data Structures – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1013112-data-structures.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 3. Operating System
+              {
+                id: "1013113",
+                code: "1013113",
+                name: "Operating System",
+                category: "MAJOR-Operating Systems",
+                icon: "fa-desktop",
+                description: "Understanding operating system architecture, resource management and process execution.",
+                topics: ["Introduction to OS", "Process Management", "CPU Scheduling", "Memory Management", "File Systems", "Deadlocks", "Device Management", "Operating System Security"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1013113-operating-system.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Operating System – Complete Notes",
+                    file: "assets/notes/1013113-operating-system.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Operating System – Practical Journal",
+                    file: "assets/practicals/1013113-operating-system.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Operating System – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1013113-operating-system.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 4. Major Practical 3
+              {
+                id: "1013114",
+                code: "1013114",
+                name: "Major Practical 3",
+                category: "MAJOR-Practical",
+                icon: "fa-laptop-code",
+                description: "Hands-on practical implementation of programming and computer science concepts covered in Semester III.",
+                topics: ["Python Programming", "Data Structures", "Operating System", "Program Development", "Practical Implementation", "Problem Solving"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1013114-major-practical-3.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Major Practical 3 – Reference Notes",
+                    file: "assets/notes/1013114-major-practical-3.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Major Practical 3 – Complete Practical Journal",
+                    file: "assets/practicals/1013114-major-practical-3.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Major Practical 3 – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1013114-major-practical-3.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 5. Applied Mathematics
+              {
+                id: "1013411",
+                code: "1013411",
+                name: "Applied Mathematics",
+                category: "VSC-Mathematics",
+                icon: "fa-calculator",
+                description: "Application of mathematical concepts and analytical techniques to solve computational and real-world problems.",
+                topics: ["Mathematical Foundations", "Matrices", "Determinants", "Differentiation", "Integration", "Probability", "Statistics", "Numerical Methods"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1013411-applied-mathematics.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Applied Mathematics – Complete Notes",
+                    file: "assets/notes/1013411-applied-mathematics.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Applied Mathematics – Practice / Assignment",
+                    file: "assets/practicals/1013411-applied-mathematics.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Applied Mathematics – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1013411-applied-mathematics.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 6. Environmental Conservation and Sustainable Development I
+              {
+                id: "1573311",
+                code: "1573311",
+                name: "Environmental Conservation and Sustainable Development I",
+                category: "OE-Environment",
+                icon: "fa-leaf",
+                description: "Understanding environmental conservation, ecological balance and sustainable development practices.",
+                topics: ["Environmental Conservation", "Ecosystems", "Biodiversity", "Natural Resources", "Pollution", "Climate Change", "Sustainable Development"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1573311-environmental-conservation.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Environmental Conservation – Complete Notes",
+                    file: "assets/notes/1573311-environmental-conservation.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Environmental Conservation – Assignment / Activity",
+                    file: "assets/practicals/1573311-environmental-conservation.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Environmental Conservation – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1573311-environmental-conservation.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 7. Hindi Bhasha Vyavharik Prayog
+              {
+                id: "2513511",
+                code: "2513511",
+                name: "Hindi Bhasha Vyavharik Prayog",
+                category: "AECC-Language",
+                icon: "fa-language",
+                description: "Developing practical Hindi language skills for everyday communication and professional use.",
+                topics: ["Hindi Communication", "Practical Language Usage", "Reading Skills", "Writing Skills", "Grammar", "Vocabulary", "Formal Communication"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2513511-hindi-bhasha-vyavharik-prayog.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Hindi Bhasha Vyavharik Prayog – Complete Notes",
+                    file: "assets/notes/2513511-hindi-bhasha-vyavharik-prayog.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Hindi Bhasha – Practical Activities / Assignment",
+                    file: "assets/practicals/2513511-hindi-bhasha-vyavharik-prayog.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Hindi Bhasha – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2513511-hindi-bhasha-vyavharik-prayog.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 8. Digital Electronics
+              {
+                id: "1033212",
+                code: "1033212",
+                name: "Digital Electronics",
+                category: "MINOR(Physics)",
+                icon: "fa-microchip",
+                description: "Study of digital systems, logic circuits and electronic components used in digital computing.",
+                topics: ["Number Systems", "Binary Arithmetic", "Logic Gates", "Boolean Algebra", "Combinational Circuits", "Sequential Circuits", "Flip-Flops", "Digital Systems"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1033212-digital-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Digital Electronics – Complete Notes",
+                    file: "assets/notes/1033212-digital-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Digital Electronics – Practical Journal",
+                    file: "assets/practicals/1033212-digital-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Digital Electronics – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1033212-digital-electronics.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 9. Applied Optics
+              {
+                id: "1033213",
+                code: "1033213",
+                name: "Applied Optics",
+                category: "MINOR(Physics)",
+                icon: "fa-lightbulb",
+                description: "Introduction to optical principles, light behavior and applications of optics in science and technology.",
+                topics: ["Nature of Light", "Reflection", "Refraction", "Interference", "Diffraction", "Polarization", "Optical Instruments", "Applications of Optics"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1033213-applied-optics.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Applied Optics – Complete Notes",
+                    file: "assets/notes/1033213-applied-optics.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Applied Optics – Practical Journal",
+                    file: "assets/practicals/1033213-applied-optics.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Applied Optics – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1033213-applied-optics.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 10. National Service Scheme
+              {
+                id: "2523614",
+                code: "2523614",
+                name: "National Service Scheme (Leadership and Community Engagement)",
+                category: "CC-Social Responsibility",
+                icon: "fa-hands-helping",
+                description: "Promoting leadership, teamwork, social awareness and community participation through NSS.",
+                topics: ["NSS Introduction", "Leadership Development", "Community Engagement", "Social Responsibility", "Volunteer Activities", "Community Development"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2523614-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "National Service Scheme – Complete Notes",
+                    file: "assets/notes/2523614-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "NSS – Leadership and Community Engagement Activity Journal",
+                    file: "assets/practicals/2523614-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "National Service Scheme – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2523614-national-service-scheme.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 11. Field Project
+              {
+                id: "2523625",
+                code: "2523625",
+                name: "Field Project",
+                category: "CC-Project",
+                icon: "fa-folder-open",
+                description: "Practical learning through field-based activities, research, observation and project documentation.",
+                topics: ["Project Planning", "Field Study", "Data Collection", "Observation", "Research Methods", "Report Writing", "Project Presentation"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2523625-field-project.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Field Project – Reference Guide",
+                    file: "assets/notes/2523625-field-project.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Field Project – Project Guidelines and Documentation",
+                    file: "assets/practicals/2523625-field-project.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Field Project – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2523625-field-project.pdf",
+                    type: "PDF"
+                  }]
+                }
+              }
+
+            ]
+          },
+
+          IV: {
+            label: "Semester IV",
+            code: "SEM IV",
+            subjects: [
+
+              // 1. Environmental Management & Sustainable Development - II
+              {
+                id: "2542511",
+                code: "2542511",
+                name: "Environmental Management & Sustainable Development - II",
+                category: "OE-Environment",
+                icon: "fa-leaf",
+                description: "Understanding environmental management, sustainability practices and responsible resource utilization.",
+                topics: ["Environmental Management", "Sustainable Development", "Climate Change", "Environmental Policies", "Waste Management", "Conservation"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2542511-environmental-management-2.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Environmental Management & Sustainable Development II – Complete Notes",
+                    file: "assets/notes/2542511-environmental-management-2.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Environmental Management – Assignment / Activity",
+                    file: "assets/practicals/2542511-environmental-management-2.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Environmental Management II – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2542511-environmental-management-2.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 2. Introduction to Communication Skills in English II
+              {
+                id: "2514511",
+                code: "2514511",
+                name: "Introduction to Communication Skills in English II (B.Sc)",
+                category: "AECC-Communication",
+                icon: "fa-comments",
+                description: "Developing English communication proficiency, professional writing and effective interpersonal communication.",
+                topics: ["English Communication", "Reading Comprehension", "Writing Skills", "Grammar", "Vocabulary", "Presentation Skills", "Professional Communication"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2514511-communication-skills-english-2.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Communication Skills in English II – Complete Notes",
+                    file: "assets/notes/2514511-communication-skills-english-2.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Communication Skills in English II – Activities / Assignment",
+                    file: "assets/practicals/2514511-communication-skills-english-2.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Communication Skills in English II – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2514511-communication-skills-english-2.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 3. Core Java
+              {
+                id: "1014111",
+                code: "1014111",
+                name: "Core Java",
+                category: "MAJOR-Programming",
+                icon: "fa-code",
+                description: "Understanding Java programming fundamentals, object-oriented concepts and application development.",
+                topics: ["Java Fundamentals", "JDK and JVM", "Data Types", "Control Statements", "Classes and Objects", "Inheritance", "Polymorphism", "Exception Handling", "Multithreading", "Packages"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1014111-core-java.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Core Java – Complete Notes",
+                    file: "assets/notes/1014111-core-java.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Core Java – Complete Practical Journal",
+                    file: "assets/practicals/1014111-core-java.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Core Java – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1014111-core-java.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 4. Software Engineering
+              {
+                id: "1014112",
+                code: "1014112",
+                name: "Software Engineering",
+                category: "MAJOR-Software Development",
+                icon: "fa-gears",
+                description: "Study of software development methodologies, engineering principles and software project management.",
+                topics: ["Software Engineering Fundamentals", "SDLC", "Waterfall Model", "Agile Methodology", "Requirement Analysis", "Software Design", "Testing", "Maintenance", "Project Management"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1014112-software-engineering.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Software Engineering – Complete Notes",
+                    file: "assets/notes/1014112-software-engineering.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Software Engineering – Practical / Assignment Journal",
+                    file: "assets/practicals/1014112-software-engineering.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Software Engineering – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1014112-software-engineering.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 5. Computer Networks
+              {
+                id: "1014113",
+                code: "1014113",
+                name: "MAJOR-Computer Networks",
+                category: "Networking",
+                icon: "fa-network-wired",
+                description: "Understanding computer networking concepts, communication protocols and network architecture.",
+                topics: ["Introduction to Networks", "OSI Model", "TCP/IP Model", "Network Topologies", "IP Addressing", "Subnetting", "Routing", "Switching", "DNS", "DHCP", "Network Security"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1014113-computer-networks.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Computer Networks – Complete Notes",
+                    file: "assets/notes/1014113-computer-networks.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Computer Networks – Complete Practical Journal",
+                    file: "assets/practicals/1014113-computer-networks.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Computer Networks – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1014113-computer-networks.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 6. Major Practical 4
+              {
+                id: "1014114",
+                code: "1014114",
+                name: "MAJOR-Practical 4",
+                category: "Practical",
+                icon: "fa-laptop-code",
+                description: "Hands-on implementation of Semester IV programming, software engineering and networking concepts.",
+                topics: ["Core Java Programming", "Object-Oriented Programming", "Software Engineering Activities", "Computer Networking", "Network Configuration", "Practical Implementation"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1014114-major-practical-4.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Major Practical 4 – Reference Notes",
+                    file: "assets/notes/1014114-major-practical-4.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Major Practical 4 – Complete Practical Journal",
+                    file: "assets/practicals/1014114-major-practical-4.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Major Practical 4 – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1014114-major-practical-4.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 7. Computer Graphics
+              {
+                id: "1014411",
+                code: "1014411",
+                name: "Computer Graphics",
+                category: "SEC-Computer Science",
+                icon: "fa-palette",
+                description: "Introduction to computer-based image generation, graphical transformations and visualization techniques.",
+                topics: ["Introduction to Computer Graphics", "Graphics Primitives", "Line Drawing Algorithms", "Circle Drawing Algorithms", "2D Transformations", "3D Transformations", "Clipping", "Viewing"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1014411-computer-graphics.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Computer Graphics – Complete Notes",
+                    file: "assets/notes/1014411-computer-graphics.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Computer Graphics – Practical Journal",
+                    file: "assets/practicals/1014411-computer-graphics.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Computer Graphics – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1014411-computer-graphics.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 8. Applied Electronics
+              {
+                id: "1034211",
+                code: "1034211",
+                name: "Applied Electronics",
+                category: "MINOR(Physics)",
+                icon: "fa-microchip",
+                description: "Study of electronic devices, circuits and their practical applications in modern technology.",
+                topics: ["Electronic Components", "Semiconductor Devices", "Diodes", "Transistors", "Amplifiers", "Oscillators", "Power Supplies", "Electronic Applications"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1034211-applied-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Applied Electronics – Complete Notes",
+                    file: "assets/notes/1034211-applied-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Applied Electronics – Practical Journal",
+                    file: "assets/practicals/1034211-applied-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Applied Electronics – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1034211-applied-electronics.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 9. Electrical Instruments
+              {
+                id: "1034212",
+                code: "1034212",
+                name: "Electrical Instruments",
+                category: "Minor(Physics)",
+                icon: "fa-gauge",
+                description: "Understanding electrical measuring instruments, measurement techniques and electrical testing principles.",
+                topics: ["Electrical Measurements", "Measuring Instruments", "Ammeter", "Voltmeter", "Multimeter", "Wattmeter", "Measurement Errors", "Instrument Calibration"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1034212-electrical-instruments.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Electrical Instruments – Complete Notes",
+                    file: "assets/notes/1034212-electrical-instruments.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Electrical Instruments – Practical Journal",
+                    file: "assets/practicals/1034212-electrical-instruments.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Electrical Instruments – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1034212-electrical-instruments.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 10. National Service Scheme
+              {
+                id: "2524618",
+                code: "2524618",
+                name: "National Service Scheme (Leadership and Community Engagement)",
+                category: "CC-Social Responsibility",
+                icon: "fa-hands-helping",
+                description: "Promoting leadership, social responsibility, teamwork and community participation through NSS.",
+                topics: ["NSS Introduction", "Leadership Development", "Community Engagement", "Social Awareness", "Volunteer Activities", "Community Development"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2524618-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "National Service Scheme – Complete Notes",
+                    file: "assets/notes/2524618-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "NSS – Leadership and Community Engagement Activity Journal",
+                    file: "assets/practicals/2524618-national-service-scheme.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "National Service Scheme – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2524618-national-service-scheme.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 11. Community Engagement Projects (CEP)
+              {
+                id: "2524630",
+                code: "2524630",
+                name: "Community Engagement Projects (CEP)",
+                category: "CC-Project",
+                icon: "fa-people-group",
+                description: "Experiential learning through community-based projects, field activities and social development initiatives.",
+                topics: ["Community Engagement", "Project Planning", "Field Visits", "Community Survey", "Data Collection", "Social Research", "Project Documentation", "Project Presentation"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2524630-community-engagement-projects.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Community Engagement Projects – Reference Guide",
+                    file: "assets/notes/2524630-community-engagement-projects.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "CEP – Project Guidelines and Documentation",
+                    file: "assets/practicals/2524630-community-engagement-projects.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Community Engagement Projects – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2524630-community-engagement-projects.pdf",
+                    type: "PDF"
+                  }]
+                }
+              }
+
+            ]
+          }
+        }
       },
-      os: {
-        title: "Operating Systems",
-        kicker: "System Software",
-        description: "These notes simplify operating system concepts with clear definitions and examples.",
-        topics: ["OS Introduction", "Process", "CPU Scheduling", "Memory Management", "Deadlock", "File System"]
-      },
-      web: {
-        title: "Web Designing",
-        kicker: "Frontend Practical",
-        description: "These notes explain website structure using HTML, CSS.",
-        topics: ["HTML", "CSS", "Grid", "DOM", "Forms", "Responsive Design"]
-      },
-      dbms: {
-        title: "DBMS",
-        kicker: "Database Systems",
-        description: "These notes cover database fundamentals, ER diagrams, SQL and normalization.",
-        topics: ["Database Introduction", "ER Model", "Keys", "Normalization", "SQL", "Joins", "Transactions"]
-      },
-      basics: {
-        title: "Computer Basics",
-        kicker: "IT Foundation",
-        description: "These notes are designed for absolute beginners before starting core IT subjects.",
-        topics: ["Computer System", "IPO Cycle", "Hardware", "Software", "Memory Units", "Binary", "Algorithm", "Flowchart"]
+
+      TY: {
+        label: "Third Year",
+        icon: "fa-graduation-cap",
+        description: "Explore advanced computing and professional IT concepts.",
+        semesters: {
+          V: {
+            label: "Semester V",
+            code: "SEM V",
+            subjects: [
+
+              // 1. Dot Net Core and Progressive Web Application
+              {
+                id: "1015111",
+                code: "1015111",
+                name: "Dot Net Core and Progressive Web Application",
+                category: "MAJOR-Web Development",
+                icon: "fa-code",
+                description: "Understanding .NET Core application development and Progressive Web Application technologies.",
+                topics: [".NET Core", "C#", "ASP.NET Core", "MVC Architecture", "Web APIs", "Progressive Web Apps", "Service Workers", "Web App Manifest", "Responsive Web Design"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1015111-dotnet-core-pwa.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Dot Net Core and Progressive Web Application – Complete Notes",
+                    file: "assets/notes/1015111-dotnet-core-pwa.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Dot Net Core and Progressive Web Application – Practical Journal",
+                    file: "assets/practicals/1015111-dotnet-core-pwa.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Dot Net Core and Progressive Web Application – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1015111-dotnet-core-pwa.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 2. Dot Net Core and Progressive Web Application (Practical)
+              {
+                id: "1015112",
+                code: "1015112",
+                name: "Dot Net Core and Progressive Web Application (Practical)",
+                category: "MAJOR-Practical",
+                icon: "fa-laptop-code",
+                description: "Practical implementation of .NET Core applications and Progressive Web Application development.",
+                topics: [".NET Core Projects", "C# Programming", "ASP.NET Core", "MVC Application", "Web API Development", "PWA Development", "Service Worker Implementation", "Application Deployment"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1015112-dotnet-core-pwa-practical.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Dot Net Core and PWA Practical – Reference Notes",
+                    file: "assets/notes/1015112-dotnet-core-pwa-practical.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Dot Net Core and PWA – Complete Practical Journal",
+                    file: "assets/practicals/1015112-dotnet-core-pwa-practical.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Dot Net Core and PWA Practical – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1015112-dotnet-core-pwa-practical.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 3. Artificial Intelligence and Application Development
+              {
+                id: "1015113",
+                code: "1015113",
+                name: "Artificial Intelligence and Application Development",
+                category: "MAJOR-Artificial Intelligence",
+                icon: "fa-brain",
+                description: "Introduction to artificial intelligence concepts, intelligent systems and AI-powered application development.",
+                topics: ["Introduction to AI", "AI Fundamentals", "Machine Learning Basics", "Knowledge Representation", "Search Algorithms", "Natural Language Processing", "AI Applications", "Intelligent Systems"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1015113-artificial-intelligence.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Artificial Intelligence and Application Development – Complete Notes",
+                    file: "assets/notes/1015113-artificial-intelligence.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Artificial Intelligence – Practical / Application Development Journal",
+                    file: "assets/practicals/1015113-artificial-intelligence.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Artificial Intelligence – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1015113-artificial-intelligence.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 4. Artificial Intelligence Application Development and Jira (Practical)
+              {
+                id: "1015114",
+                code: "1015114",
+                name: "Artificial Intelligence Application Development and Jira (Practical)",
+                category: "MAJOR-Practical",
+                icon: "fa-robot",
+                description: "Hands-on development of AI-based applications and project management using Jira.",
+                topics: ["AI Application Development", "Python for AI", "AI Tools", "Application Integration", "Jira Fundamentals", "Project Management", "Agile Boards", "Task Tracking", "Project Workflow"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1015114-ai-jira-practical.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "AI Application Development and Jira – Reference Notes",
+                    file: "assets/notes/1015114-ai-jira-practical.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "AI Application Development and Jira – Complete Practical Journal",
+                    file: "assets/practicals/1015114-ai-jira-practical.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "AI Application Development and Jira – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1015114-ai-jira-practical.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 5. Indian Knowledge Systems in Information Technology
+              {
+                id: "1015115",
+                code: "1015115",
+                name: "Indian Knowledge Systems in Information Technology",
+                category: "MAJOR-Information Technology",
+                icon: "fa-book-open",
+                description: "Exploring the relationship between traditional Indian knowledge systems and modern information technology.",
+                topics: ["Indian Knowledge Systems", "Ancient Indian Mathematics", "Indian Contributions to Computing", "Traditional Knowledge", "Knowledge Representation", "Technology and Heritage", "Digital Preservation"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1015115-iks-information-technology.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Indian Knowledge Systems in IT – Complete Notes",
+                    file: "assets/notes/1015115-iks-information-technology.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Indian Knowledge Systems in IT – Assignment",
+                    file: "assets/practicals/1015115-iks-information-technology.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Indian Knowledge Systems in IT – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1015115-iks-information-technology.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 6. Android Practical
+              {
+                id: "1015117",
+                code: "1015117",
+                name: "Android Practical",
+                category: "MAJOR-Mobile Application Development",
+                icon: "fa-mobile-screen",
+                description: "Practical development of Android applications using mobile development tools and frameworks.",
+                topics: ["Android Fundamentals", "Android Studio", "Activity Lifecycle", "Layouts", "UI Components", "Intents", "SQLite Database", "Mobile App Development"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1015117-android-practical.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Android Practical – Reference Notes",
+                    file: "assets/notes/1015117-android-practical.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Android – Complete Practical Journal",
+                    file: "assets/practicals/1015117-android-practical.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Android Practical – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1015117-android-practical.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 7. Linux Administration Practical
+              {
+                id: "1015119",
+                code: "1015119",
+                name: "Linux Administration Practical",
+                category: "MAJOR-Operating Systems",
+                icon: "fa-terminal",
+                description: "Practical administration of Linux systems, command-line operations and system management.",
+                topics: ["Linux Fundamentals", "Linux Installation", "File System", "Linux Commands", "File Permissions", "User Management", "Shell Scripting", "Process Management", "Package Management", "System Administration"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1015119-linux-administration.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Linux Administration – Reference Notes",
+                    file: "assets/notes/1015119-linux-administration.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Linux Administration – Complete Practical Journal",
+                    file: "assets/practicals/1015119-linux-administration.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Linux Administration – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1015119-linux-administration.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 8. Internet of Things Practical
+              {
+                id: "1015411",
+                code: "1015411",
+                name: "Internet of Things Practical",
+                category: "VSC-Internet of Things",
+                icon: "fa-wifi",
+                description: "Practical implementation of connected devices, sensors and IoT-based applications.",
+                topics: ["IoT Fundamentals", "IoT Architecture", "Sensors", "Actuators", "Microcontrollers", "Arduino", "Raspberry Pi", "Communication Protocols", "IoT Applications"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1015411-iot-practical.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Internet of Things – Reference Notes",
+                    file: "assets/notes/1015411-iot-practical.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Internet of Things – Complete Practical Journal",
+                    file: "assets/practicals/1015411-iot-practical.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Internet of Things – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1015411-iot-practical.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 9. Community Engagement Project (CEP)
+              {
+                id: "2525611",
+                code: "2525611",
+                name: "Community Engagement Project (CEP)",
+                category: "CC-Project",
+                icon: "fa-people-group",
+                description: "Experiential learning through community-based projects, field activities and social development initiatives.",
+                topics: ["Community Engagement", "Project Planning", "Field Visits", "Community Survey", "Data Collection", "Social Research", "Report Writing", "Project Presentation"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/2525611-community-engagement-project.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Community Engagement Project – Reference Guide",
+                    file: "assets/notes/2525611-community-engagement-project.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Community Engagement Project – Guidelines and Documentation",
+                    file: "assets/practicals/2525611-community-engagement-project.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Community Engagement Project – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/2525611-community-engagement-project.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 10. Applied Electronics
+              {
+                id: "1035211",
+                code: "1035211",
+                name: "Applied Electronics",
+                category: "Minor(Physics)",
+                icon: "fa-microchip",
+                description: "Understanding electronic devices, circuit operations and practical applications of electronics.",
+                topics: ["Electronic Components", "Semiconductor Devices", "Diodes", "Transistors", "Amplifiers", "Oscillators", "Power Supplies", "Electronic Circuits"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1035211-applied-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Applied Electronics – Complete Notes",
+                    file: "assets/notes/1035211-applied-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Applied Electronics – Practical Journal",
+                    file: "assets/practicals/1035211-applied-electronics.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Applied Electronics – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1035211-applied-electronics.pdf",
+                    type: "PDF"
+                  }]
+                }
+              },
+
+              // 11. Practical Course
+              {
+                id: "1035212",
+                code: "1035212",
+                name: "Practical Course",
+                category: "Minor(Physics)",
+                icon: "fa-flask",
+                description: "Practical learning and laboratory-based implementation of applied electronics concepts.",
+                topics: ["Electronic Measurements", "Circuit Assembly", "Component Testing", "Circuit Analysis", "Laboratory Experiments", "Practical Applications"],
+                resources: {
+                  syllabus: [{
+                    title: "Official University Syllabus",
+                    file: "assets/syllabus/1035212-practical-course.pdf",
+                    type: "PDF"
+                  }],
+                  notes: [{
+                    title: "Practical Course – Reference Notes",
+                    file: "assets/notes/1035212-practical-course.pdf",
+                    type: "PDF"
+                  }],
+                  practicals: [{
+                    title: "Practical Course – Complete Practical Journal",
+                    file: "assets/practicals/1035212-practical-course.pdf",
+                    type: "PDF"
+                  }],
+                  pyqs: [{
+                    title: "Practical Course – Previous Year Question Papers",
+                    examYear: "2025-26",
+                    file: "assets/pyqs/1035212-practical-course.pdf",
+                    type: "PDF"
+                  }]
+                }
+              }
+
+            ]
+          },
+
+          VI: {
+            label: "Semester VI",
+            code: "SEM VI",
+            subjects: [
+              {
+                id: "SEM6_01",
+                code: "000000",
+                name: "Project Management",
+                category: "Management",
+                icon: "fa-diagram-project",
+                description: "Understand project planning, execution, monitoring, and management in IT projects.",
+                topics: [
+                  "Introduction to Project Management",
+                  "Project Life Cycle",
+                  "Project Planning and Scheduling",
+                  "Cost and Resource Management",
+                  "Risk Management",
+                  "Project Monitoring and Control",
+                  "Project Documentation",
+                  "Agile Project Management"
+                ],
+                resources: {
+                  syllabus: [
+                    { title: "Project Management – Syllabus", file: "assets/syllabus/000000-project-management.pdf", type: "PDF" }
+                  ],
+                  notes: [
+                    { title: "Project Management – Complete Notes", file: "assets/notes/000000-project-management.pdf", type: "PDF" }
+                  ],
+                  practicals: [
+                    { title: "Project Management – Practical Journal", file: "assets/practicals/000000-project-management.pdf", type: "PDF" }
+                  ],
+                  pyqs: [
+                    { title: "Project Management – Previous Year Question Papers", examYear: "2025-26", file: "assets/pyqs/000000-project-management.pdf", type: "PDF" }
+                  ]
+                }
+              },
+              {
+                id: "SEM6_02",
+                code: "000000",
+                name: "Computer Security",
+                category: "Cyber Security",
+                icon: "fa-shield-halved",
+                description: "Study computer security principles, threats, vulnerabilities, and protective mechanisms.",
+                topics: [
+                  "Introduction to Computer Security",
+                  "Security Principles and Concepts",
+                  "Security Threats and Vulnerabilities",
+                  "Cryptography Fundamentals",
+                  "Authentication and Access Control",
+                  "Network Security",
+                  "Malware and Cyber Attacks",
+                  "Security Policies and Risk Management"
+                ],
+                resources: {
+                  syllabus: [
+                    { title: "Computer Security – Syllabus", file: "assets/syllabus/000000-computer-security.pdf", type: "PDF" }
+                  ],
+                  notes: [
+                    { title: "Computer Security – Complete Notes", file: "assets/notes/000000-computer-security.pdf", type: "PDF" }
+                  ],
+                  practicals: [
+                    { title: "Computer Security – Practical Journal", file: "assets/practicals/000000-computer-security.pdf", type: "PDF" }
+                  ],
+                  pyqs: [
+                    { title: "Computer Security – Previous Year Question Papers", examYear: "2025-26", file: "assets/pyqs/000000-computer-security.pdf", type: "PDF" }
+                  ]
+                }
+              },
+              {
+                id: "SEM6_03",
+                code: "000000",
+                name: "Data Analytics and Business Intelligence",
+                category: "Data Analytics",
+                icon: "fa-chart-line",
+                description: "Explore data analysis, visualization, reporting, and business intelligence techniques for decision-making.",
+                topics: [
+                  "Introduction to Data Analytics",
+                  "Business Intelligence Concepts",
+                  "Data Collection and Preparation",
+                  "Data Cleaning and Transformation",
+                  "Exploratory Data Analysis",
+                  "Data Visualization",
+                  "Business Intelligence Tools",
+                  "Dashboards and Reporting",
+                  "Data-Driven Decision Making"
+                ],
+                resources: {
+                  syllabus: [
+                    { title: "Data Analytics and Business Intelligence – Syllabus", file: "assets/syllabus/000000-data-analytics-business-intelligence.pdf", type: "PDF" }
+                  ],
+                  notes: [
+                    { title: "Data Analytics and Business Intelligence – Complete Notes", file: "assets/notes/000000-data-analytics-business-intelligence.pdf", type: "PDF" }
+                  ],
+                  practicals: [
+                    { title: "Data Analytics and Business Intelligence – Practical Journal", file: "assets/practicals/000000-data-analytics-business-intelligence.pdf", type: "PDF" }
+                  ],
+                  pyqs: [
+                    { title: "Data Analytics and Business Intelligence – Previous Year Question Papers", examYear: "2025-26", file: "assets/pyqs/000000-data-analytics-business-intelligence.pdf", type: "PDF" }
+                  ]
+                }
+              },
+              {
+                id: "SEM6_04",
+                code: "000000",
+                name: "Data Analytics and Business Intelligence and Computer Security Practical",
+                category: "Practical",
+                icon: "fa-laptop-code",
+                description: "Practical implementation of data analytics, business intelligence, and computer security concepts.",
+                topics: [
+                  "Data Preparation and Cleaning",
+                  "Data Analysis Exercises",
+                  "Data Visualization and Reporting",
+                  "Dashboard Development",
+                  "Business Intelligence Exercises",
+                  "Security Configuration",
+                  "Security Assessment Exercises",
+                  "Practical Case Studies"
+                ],
+                resources: {
+                  syllabus: [
+                    { title: "Data Analytics, Business Intelligence and Computer Security Practical – Syllabus", file: "assets/syllabus/000000-data-analytics-bi-computer-security-practical.pdf", type: "PDF" }
+                  ],
+                  notes: [
+                    { title: "Data Analytics, Business Intelligence and Computer Security Practical – Notes", file: "assets/notes/000000-data-analytics-bi-computer-security-practical.pdf", type: "PDF" }
+                  ],
+                  practicals: [
+                    { title: "Data Analytics, Business Intelligence and Computer Security – Practical Journal", file: "assets/practicals/000000-data-analytics-bi-computer-security-practical.pdf", type: "PDF" }
+                  ],
+                  pyqs: [
+                    { title: "Combined Practical – Previous Year Question Papers", examYear: "2025-26", file: "assets/pyqs/000000-data-analytics-bi-computer-security-practical.pdf", type: "PDF" }
+                  ]
+                }
+              },
+              {
+                id: "SEM6_05",
+                code: "000000",
+                name: "Cloud Computing and Testing Tools Practical",
+                category: "Cloud Computing",
+                icon: "fa-cloud",
+                description: "Gain practical exposure to cloud computing platforms, software testing methods, and testing tools.",
+                topics: [
+                  "Introduction to Cloud Computing",
+                  "Cloud Service Models",
+                  "Cloud Deployment Models",
+                  "Cloud Storage and Virtualization",
+                  "Cloud Platform Exercises",
+                  "Software Testing Fundamentals",
+                  "Manual Testing",
+                  "Testing Tools and Automation",
+                  "Test Case Preparation and Execution"
+                ],
+                resources: {
+                  syllabus: [
+                    { title: "Cloud Computing and Testing Tools Practical – Syllabus", file: "assets/syllabus/000000-cloud-computing-testing-tools-practical.pdf", type: "PDF" }
+                  ],
+                  notes: [
+                    { title: "Cloud Computing and Testing Tools Practical – Notes", file: "assets/notes/000000-cloud-computing-testing-tools-practical.pdf", type: "PDF" }
+                  ],
+                  practicals: [
+                    { title: "Cloud Computing and Testing Tools – Practical Journal", file: "assets/practicals/000000-cloud-computing-testing-tools-practical.pdf", type: "PDF" }
+                  ],
+                  pyqs: [
+                    { title: "Cloud Computing and Testing Tools – Previous Year Question Papers", examYear: "2025-26", file: "assets/pyqs/000000-cloud-computing-testing-tools-practical.pdf", type: "PDF" }
+                  ]
+                }
+              },
+              {
+                id: "SEM6_06",
+                code: "000000",
+                name: "Geographical Information System Practical",
+                category: "Practical",
+                icon: "fa-map-location-dot",
+                description: "Learn practical applications of GIS, spatial data, digital mapping, and geographic analysis.",
+                topics: [
+                  "Introduction to GIS",
+                  "Geospatial Data Fundamentals",
+                  "Coordinate Systems and Map Projections",
+                  "Vector and Raster Data",
+                  "Spatial Data Collection",
+                  "Digital Mapping",
+                  "Spatial Analysis",
+                  "GIS Software and Tools",
+                  "Map Creation and Visualization"
+                ],
+                resources: {
+                  syllabus: [
+                    { title: "Geographical Information System Practical – Syllabus", file: "assets/syllabus/000000-geographical-information-system-practical.pdf", type: "PDF" }
+                  ],
+                  notes: [
+                    { title: "Geographical Information System Practical – Notes", file: "assets/notes/000000-geographical-information-system-practical.pdf", type: "PDF" }
+                  ],
+                  practicals: [
+                    { title: "Geographical Information System – Practical Journal", file: "assets/practicals/000000-geographical-information-system-practical.pdf", type: "PDF" }
+                  ],
+                  pyqs: [
+                    { title: "Geographical Information System – Previous Year Question Papers", examYear: "2025-26", file: "assets/pyqs/000000-geographical-information-system-practical.pdf", type: "PDF" }
+                  ]
+                }
+              },
+              {
+                id: "SEM6_07",
+                code: "000000",
+                name: "Cyber Law and Digital Policy",
+                category: "Cyber Law",
+                icon: "fa-scale-balanced",
+                description: "Understand legal frameworks, cyber regulations, digital rights, and policies governing the digital environment.",
+                topics: [
+                  "Introduction to Cyber Law",
+                  "Information Technology Act, 2000",
+                  "Cyber Crimes and Legal Provisions",
+                  "Digital Signatures and Electronic Records",
+                  "Data Protection and Privacy",
+                  "Intellectual Property Rights",
+                  "Digital Transactions and E-Commerce",
+                  "Cyber Security Policies",
+                  "Digital Governance and Regulations"
+                ],
+                resources: {
+                  syllabus: [
+                    { title: "Cyber Law and Digital Policy – Syllabus", file: "assets/syllabus/000000-cyber-law-digital-policy.pdf", type: "PDF" }
+                  ],
+                  notes: [
+                    { title: "Cyber Law and Digital Policy – Complete Notes", file: "assets/notes/000000-cyber-law-digital-policy.pdf", type: "PDF" }
+                  ],
+                  practicals: [
+                    { title: "Cyber Law and Digital Policy – Practical Journal", file: "assets/practicals/000000-cyber-law-digital-policy.pdf", type: "PDF" }
+                  ],
+                  pyqs: [
+                    { title: "Cyber Law and Digital Policy – Previous Year Question Papers", examYear: "2025-26", file: "assets/pyqs/000000-cyber-law-digital-policy.pdf", type: "PDF" }
+                  ]
+                }
+              },
+              {
+                id: "SEM6_08",
+                code: "000000",
+                name: "Semi Conductor",
+                category: "Electronics",
+                icon: "fa-microchip",
+                description: "Study semiconductor materials, electronic components, and their applications in electronic systems.",
+                topics: [
+                  "Introduction to Semiconductor Materials",
+                  "Energy Bands and Semiconductor Properties",
+                  "Intrinsic and Extrinsic Semiconductors",
+                  "PN Junction Diodes",
+                  "Diode Characteristics and Applications",
+                  "Bipolar Junction Transistors",
+                  "Field Effect Transistors",
+                  "Semiconductor Devices",
+                  "Applications of Semiconductor Technology"
+                ],
+                resources: {
+                  syllabus: [
+                    { title: "Semi Conductor – Syllabus", file: "assets/syllabus/000000-semi-conductor.pdf", type: "PDF" }
+                  ],
+                  notes: [
+                    { title: "Semi Conductor – Complete Notes", file: "assets/notes/000000-semi-conductor.pdf", type: "PDF" }
+                  ],
+                  practicals: [
+                    { title: "Semi Conductor – Practical Journal", file: "assets/practicals/000000-semi-conductor.pdf", type: "PDF" }
+                  ],
+                  pyqs: [
+                    { title: "Semi Conductor – Previous Year Question Papers", examYear: "2025-26", file: "assets/pyqs/000000-semi-conductor.pdf", type: "PDF" }
+                  ]
+                }
+              },
+              {
+                id: "SEM6_09",
+                code: "000000",
+                name: "Practical Course",
+                category: "Practical",
+                icon: "fa-code",
+                description: "Apply the technical knowledge and practical skills acquired throughout the semester.",
+                topics: [
+                  "Practical Course Overview",
+                  "Laboratory Exercises",
+                  "Technical Implementation",
+                  "Problem Solving",
+                  "Project-Based Exercises",
+                  "Practical Demonstrations",
+                  "Documentation and Reporting",
+                  "Practical Assessment"
+                ],
+                resources: {
+                  syllabus: [
+                    { title: "Practical Course – Syllabus", file: "assets/syllabus/000000-practical-course.pdf", type: "PDF" }
+                  ],
+                  notes: [
+                    { title: "Practical Course – Notes", file: "assets/notes/000000-practical-course.pdf", type: "PDF" }
+                  ],
+                  practicals: [
+                    { title: "Practical Course – Journal", file: "assets/practicals/000000-practical-course.pdf", type: "PDF" }
+                  ],
+                  pyqs: [
+                    { title: "Practical Course – Previous Year Question Papers", examYear: "2025-26", file: "assets/pyqs/000000-practical-course.pdf", type: "PDF" }
+                  ]
+                }
+              },
+              {
+                id: "SEM6_10",
+                code: "000000",
+                name: "On-the-Job Training (OJT)",
+                category: "Internship",
+                icon: "fa-briefcase",
+                description: "Develop workplace experience by applying academic knowledge and technical skills in a professional environment.",
+                topics: [
+                  "Introduction to On-the-Job Training",
+                  "Workplace Orientation",
+                  "Professional Communication",
+                  "Technical Task Execution",
+                  "Industry-Based Learning",
+                  "Problem Solving in the Workplace",
+                  "Workplace Ethics and Discipline",
+                  "Training Diary and Documentation",
+                  "Internship Report and Evaluation"
+                ],
+                resources: {
+                  syllabus: [
+                    { title: "On-the-Job Training – Syllabus", file: "assets/syllabus/000000-ojt.pdf", type: "PDF" }
+                  ],
+                  notes: [
+                    { title: "On-the-Job Training – Guidelines", file: "assets/notes/000000-ojt.pdf", type: "PDF" }
+                  ],
+                  practicals: [
+                    { title: "On-the-Job Training – Training Diary and Report Format", file: "assets/practicals/000000-ojt.pdf", type: "PDF" }
+                  ],
+                  pyqs: [
+                    { title: "On-the-Job Training – Evaluation Documents", examYear: "2025-26", file: "assets/pyqs/000000-ojt.pdf", type: "PDF" }
+                  ]
+                }
+              }
+            ]
+          }
+        }
       }
     };
 
-    const progressBar = document.getElementById("progressBar");
-    const brandBar = document.getElementById("brandBar");
-    const cursorGlow = document.getElementById("cursorGlow");
-    const noteSearch = document.getElementById("noteSearch");
-    const chips = document.querySelectorAll(".chip");
-    const noteCards = document.querySelectorAll(".note-card");
-    const emptyState = document.getElementById("emptyState");
+
+    /* =========================================================
+       2. RESOURCE CATEGORY CONFIGURATION
+    ========================================================= */
+
+    const resourceTypes = {
+      syllabus: {
+        label: "Official Syllabus",
+        icon: "fa-file-circle-check",
+        description: "Official University of Mumbai syllabus and curriculum documents.",
+        emptyTitle: "Syllabus not uploaded yet",
+        emptyDescription: "The official syllabus PDF will be made available here."
+      },
+
+      notes: {
+        label: "Study Notes",
+        icon: "fa-book-open",
+        description: "Chapter-wise notes, study material and learning documents.",
+        emptyTitle: "Study notes coming soon",
+        emptyDescription: "Study notes and learning resources will appear here."
+      },
+
+      practicals: {
+        label: "Practicals",
+        icon: "fa-laptop-code",
+        description: "Practical journals, assignments, programs and laboratory resources.",
+        emptyTitle: "Practical resources not available",
+        emptyDescription: "Practical journals and supporting documents will appear here."
+      },
+
+      pyqs: {
+        label: "Previous Year Papers",
+        icon: "fa-file-lines",
+        description: "Previous examination question papers organized by examination year.",
+        emptyTitle: "Question papers not available",
+        emptyDescription: "Previous year examination papers will appear here."
+      }
+    };
+
+
+    /* =========================================================
+       3. STATE MANAGEMENT
+    ========================================================= */
+
+    const state = {
+      year: null,
+      semester: null,
+      subject: null,
+      resource: "syllabus",
+      filter: "all",
+      search: ""
+    };
+
+    const elements = {
+      grid: document.getElementById("notesGrid"),
+      title: document.getElementById("libraryTitle"),
+      subtitle: document.getElementById("librarySubtitle"),
+      count: document.getElementById("libraryCount"),
+      breadcrumb: document.getElementById("breadcrumb"),
+      empty: document.getElementById("emptyState"),
+      search: document.getElementById("noteSearch"),
+      modal: document.getElementById("previewModal"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalKicker: document.getElementById("modalKicker"),
+      modalBody: document.getElementById("modalBody")
+    };
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.width = height > 0 ? (scrollTop / height) * 100 + "%" : "0%";
-      brandBar.classList.toggle("scrolled", scrollTop > 24);
-    });
 
-    window.addEventListener("mousemove", (event) => {
-      cursorGlow.style.opacity = "1";
-      cursorGlow.style.left = event.clientX + "px";
-      cursorGlow.style.top = event.clientY + "px";
-    });
+    /* =========================================================
+       4. GENERAL HELPERS
+    ========================================================= */
 
-    document.querySelectorAll(".surface").forEach((card) => {
-      card.addEventListener("mousemove", (event) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--x", event.clientX - rect.left + "px");
-        card.style.setProperty("--y", event.clientY - rect.top + "px");
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function getSubject(year, semester, subjectId) {
+      return academicData[year]?.semesters[semester]?.subjects
+        .find(subject => subject.id === subjectId);
+    }
+
+    function getAllSubjects() {
+      const results = [];
+
+      Object.entries(academicData).forEach(([year, yearData]) => {
+        Object.entries(yearData.semesters).forEach(([semester, semesterData]) => {
+          semesterData.subjects.forEach(subject => {
+            results.push({
+              ...subject,
+              year,
+              semester,
+              semesterLabel: semesterData.label
+            });
+          });
+        });
       });
-    });
 
-    let activeFilter = "all";
+      return results;
+    }
 
-    function filterNotes() {
-      const searchTerm = noteSearch.value.toLowerCase().trim();
-      let visibleCount = 0;
+    function getResourceCount(subject) {
+      return Object.values(subject.resources || {})
+        .reduce((total, list) => total + (list?.length || 0), 0);
+    }
 
-      noteCards.forEach((card) => {
-        const title = card.dataset.title.toLowerCase();
-        const category = card.dataset.category;
-        const keywords = card.dataset.keywords.toLowerCase();
+    function getSubjectCount(year) {
+      return Object.values(academicData[year].semesters)
+        .reduce((total, semester) => total + semester.subjects.length, 0);
+    }
 
-        const filterMatch = activeFilter === "all" || category === activeFilter;
-        const searchMatch = !searchTerm || title.includes(searchTerm) || keywords.includes(searchTerm);
+    function getSemesterCount(year) {
+      return Object.keys(academicData[year].semesters).length;
+    }
 
-        if (filterMatch && searchMatch) {
-          card.style.display = "flex";
-          visibleCount++;
-        } else {
-          card.style.display = "none";
+    function getResourceIcon(type) {
+      if (type === "PDF") return "fa-file-pdf";
+      if (type === "DOCX" || type === "DOC") return "fa-file-word";
+      if (type === "PPT" || type === "PPTX") return "fa-file-powerpoint";
+      if (type === "ZIP") return "fa-file-zipper";
+      if (type === "CODE") return "fa-file-code";
+      return "fa-file-lines";
+    }
+
+    function hasSearch(text) {
+      return !state.search || String(text || "").toLowerCase().includes(state.search);
+    }
+
+
+    /* =========================================================
+       5. BREADCRUMB NAVIGATION
+    ========================================================= */
+
+    function renderBreadcrumb() {
+      const parts = [];
+
+      parts.push({
+        label: "Academic Library",
+        action: () => {
+          state.year = null;
+          state.semester = null;
+          state.subject = null;
+          renderLibrary();
         }
       });
 
-      emptyState.classList.toggle("show", visibleCount === 0);
+      if (state.year) {
+        parts.push({
+          label: state.year + " – " + academicData[state.year].label,
+          action: () => {
+            state.semester = null;
+            state.subject = null;
+            renderLibrary();
+          }
+        });
+      }
+
+      if (state.semester) {
+        parts.push({
+          label: academicData[state.year].semesters[state.semester].label,
+          action: () => {
+            state.subject = null;
+            renderLibrary();
+          }
+        });
+      }
+
+      if (state.subject) {
+        parts.push({
+          label: getSubject(state.year, state.semester, state.subject)?.name,
+          action: null
+        });
+      }
+
+      elements.breadcrumb.innerHTML = parts.map((part, index) => {
+        const isLast = index === parts.length - 1;
+
+        return `
+          ${index ? '<i class="fa-solid fa-chevron-right"></i>' : ""}
+          ${isLast
+            ? `<span class="current">${escapeHTML(part.label)}</span>`
+            : `<button data-crumb="${index}">${escapeHTML(part.label)}</button>`}
+        `;
+      }).join("");
+
+      elements.breadcrumb.querySelectorAll("[data-crumb]").forEach(button => {
+        const index = Number(button.dataset.crumb);
+        button.addEventListener("click", () => parts[index].action());
+      });
     }
 
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        chips.forEach((item) => item.classList.remove("active"));
-        chip.classList.add("active");
-        activeFilter = chip.dataset.filter;
-        filterNotes();
+
+    /* =========================================================
+       6. LIBRARY NAVIGATION
+    ========================================================= */
+
+    function renderLibrary() {
+      renderBreadcrumb();
+
+      if (!state.year) {
+        renderYears();
+      } else if (!state.semester) {
+        renderSemesters();
+      } else if (!state.subject) {
+        renderSubjects();
+      } else {
+        renderSubjectDetail();
+      }
+    }
+
+    function renderYears() {
+      elements.title.textContent = "Select Your Academic Year";
+      elements.subtitle.textContent = "Choose FY, SY or TY to explore your semesters.";
+      elements.count.textContent = "03 Academic Years";
+
+      const years = Object.entries(academicData);
+
+      const filtered = years.filter(([key, data]) =>
+        hasSearch(key + " " + data.label + " " + data.description)
+      );
+
+      renderCards(filtered.map(([key, data]) => ({
+        title: key + " – " + data.label,
+        description: data.description,
+        icon: data.icon,
+        badge: "Academic Year",
+        meta1: getSemesterCount(key) + " Semesters",
+        meta2: getSubjectCount(key) + " Subjects",
+        keywords: key + " " + data.label,
+        action: () => {
+          state.year = key;
+          state.semester = null;
+          state.subject = null;
+          renderLibrary();
+        },
+        actionLabel: "Explore Year"
+      })));
+
+      if (!state.search) {
+        elements.count.textContent = "03 Academic Years";
+      } else {
+        elements.count.textContent = filtered.length + " Results";
+      }
+    }
+
+    function renderSemesters() {
+      const yearData = academicData[state.year];
+
+      elements.title.textContent = state.year + " – " + yearData.label;
+      elements.subtitle.textContent = "Select a semester to view its subjects.";
+      elements.count.textContent = getSemesterCount(state.year) + " Semesters";
+
+      const semesters = Object.entries(yearData.semesters);
+
+      const filtered = semesters.filter(([key, data]) =>
+        hasSearch(key + " " + data.label + " " + data.code)
+      );
+
+      renderCards(filtered.map(([key, data]) => ({
+        title: data.label,
+        description: "Explore subjects, syllabus, study notes, practicals and examination papers for " + data.label + ".",
+        icon: "fa-book-open",
+        badge: data.code,
+        meta1: data.subjects.length + " Subjects",
+        meta2: data.subjects.reduce((n, s) => n + getResourceCount(s), 0) + " Resources",
+        keywords: key + " " + data.label,
+        action: () => {
+          state.semester = key;
+          state.subject = null;
+          renderLibrary();
+        },
+        actionLabel: "View Subjects"
+      })));
+
+      elements.count.textContent = filtered.length + " Semesters";
+    }
+
+    function renderSubjects() {
+      const semesterData = academicData[state.year].semesters[state.semester];
+
+      elements.title.textContent = semesterData.label + " – Subjects";
+      elements.subtitle.textContent = "Select a subject to access its academic resources.";
+
+      const subjects = semesterData.subjects.filter(subject =>
+        hasSearch(subject.name + " " + subject.category + " " + subject.description + " " + subject.topics.join(" "))
+      );
+
+      elements.count.textContent = subjects.length + " Subjects";
+
+      renderCards(subjects.map(subject => ({
+        title: subject.name,
+        description: subject.description,
+        icon: subject.icon,
+        badge: subject.category,
+        meta1: subject.topics.length + " Topics",
+        meta2: getResourceCount(subject) + " Resources",
+        keywords: subject.name + " " + subject.topics.join(" "),
+        action: () => {
+          state.subject = subject.id;
+          state.resource = "syllabus";
+          renderLibrary();
+        },
+        actionLabel: "Open Subject"
+      })));
+    }
+
+
+    /* =========================================================
+       7. REUSABLE CARD GENERATOR
+    ========================================================= */
+
+    function renderCards(cards) {
+      elements.grid.innerHTML = "";
+
+      cards.forEach(card => {
+        const article = document.createElement("article");
+        article.className = "surface note-card";
+
+        article.innerHTML = `
+          <div class="note-head">
+            <div class="note-icon"><i class="fa-solid ${escapeHTML(card.icon)}"></i></div>
+            <span class="note-badge">${escapeHTML(card.badge)}</span>
+          </div>
+
+          <h3>${escapeHTML(card.title)}</h3>
+          <p>${escapeHTML(card.description)}</p>
+
+          <div class="note-meta">
+            <div class="meta-box">
+              <small>Information</small>
+              <strong>${escapeHTML(card.meta1)}</strong>
+            </div>
+            <div class="meta-box">
+              <small>Available</small>
+              <strong>${escapeHTML(card.meta2)}</strong>
+            </div>
+          </div>
+
+          <div class="note-actions">
+            <button class="btn btn-primary open-card">
+              <i class="fa-solid fa-arrow-right"></i> ${escapeHTML(card.actionLabel)}
+            </button>
+          </div>
+        `;
+
+        article.querySelector(".open-card").addEventListener("click", card.action);
+        elements.grid.appendChild(article);
       });
-    });
 
-    noteSearch.addEventListener("input", filterNotes);
+      elements.empty.classList.toggle("show", cards.length === 0);
+    }
 
-    function openPreview(key) {
-      const note = notesData[key];
 
-      document.getElementById("modalKicker").textContent = note.kicker;
-      document.getElementById("modalTitle").textContent = note.title;
-      document.getElementById("modalDescription").textContent = note.description;
+    /* =========================================================
+       8. SUBJECT DETAIL + RESOURCE TABS
+    ========================================================= */
 
-      const topicList = document.getElementById("modalTopics");
-      topicList.innerHTML = "";
+    function renderSubjectDetail() {
+      const subject = getSubject(state.year, state.semester, state.subject);
 
-      note.topics.forEach((topic) => {
-        const li = document.createElement("li");
-        li.textContent = topic;
-        topicList.appendChild(li);
+      if (!subject) {
+        state.subject = null;
+        renderLibrary();
+        return;
+      }
+
+      elements.title.textContent = subject.name;
+      elements.subtitle.textContent = "Select a resource category below.";
+      elements.count.textContent = getResourceCount(subject) + " Total Resources";
+
+      elements.grid.innerHTML = `
+        <div class="surface subject-panel">
+
+          <div class="back-row">
+            <button class="btn btn-outline sm" id="backToSubjects">
+              <i class="fa-solid fa-arrow-left"></i> Back to Subjects
+            </button>
+          </div>
+
+          <div class="subject-head">
+            <div class="note-icon">
+              <i class="fa-solid ${escapeHTML(subject.icon)}"></i>
+            </div>
+
+            <div class="subject-info">
+              <span class="note-badge">${escapeHTML(state.year)} • ${escapeHTML(academicData[state.year].semesters[state.semester].label)}</span>
+              <h3>${escapeHTML(subject.name)}</h3>
+              <p>${escapeHTML(subject.description)}</p>
+
+              <div class="topic-list">
+                ${subject.topics.map(topic => `<span>${escapeHTML(topic)}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="resource-tabs" id="resourceTabs">
+            ${Object.entries(resourceTypes).map(([key, config]) => {
+        const count = subject.resources[key]?.length || 0;
+
+        return `
+                <button class="resource-tab ${state.resource === key ? "active" : ""}" data-resource="${key}">
+                  <i class="fa-solid ${config.icon}"></i>
+                  ${config.label}
+                  <span class="count">${count}</span>
+                </button>
+              `;
+      }).join("")}
+          </div>
+
+          <div class="resource-content" id="resourceContent"></div>
+        </div>
+      `;
+
+      document.getElementById("backToSubjects").addEventListener("click", () => {
+        state.subject = null;
+        renderLibrary();
       });
 
-      document.getElementById("previewModal").classList.add("show");
+      document.querySelectorAll(".resource-tab").forEach(button => {
+        button.addEventListener("click", () => {
+          state.resource = button.dataset.resource;
+          renderSubjectDetail();
+        });
+      });
+
+      renderResourceContent(subject);
+    }
+
+
+    /* =========================================================
+       9. RESOURCE CONTENT RENDERING
+    ========================================================= */
+
+    function renderResourceContent(subject) {
+      const type = state.resource;
+      const config = resourceTypes[type];
+      const resources = subject.resources[type] || [];
+
+      const container = document.getElementById("resourceContent");
+
+      let html = `<p class="resource-intro">${escapeHTML(config.description)}</p>`;
+
+      if (!resources.length) {
+        html += `
+          <div class="resource-empty">
+            <i class="fa-solid ${config.icon}"></i>
+            <h4>${config.emptyTitle}</h4>
+            <p>${config.emptyDescription}</p>
+          </div>
+        `;
+        container.innerHTML = html;
+        return;
+      }
+
+      if (type === "pyqs") {
+        const groups = {};
+
+        resources.forEach(resource => {
+          const year = resource.examYear || "Other Papers";
+          if (!groups[year]) groups[year] = [];
+          groups[year].push(resource);
+        });
+
+        html += Object.entries(groups)
+          .sort((a, b) => b[0].localeCompare(a[0]))
+          .map(([year, items]) => `
+            <div class="exam-group">
+              <h4>Examination Papers <span class="exam-year">${escapeHTML(year)}</span></h4>
+              <div class="res-list">
+                ${items.map(resource => resourceHTML(resource)).join("")}
+              </div>
+            </div>
+          `).join("");
+
+      } else {
+        html += `<div class="res-list">${resources.map(resource => resourceHTML(resource)).join("")}</div>`;
+      }
+
+      container.innerHTML = html;
+
+      container.querySelectorAll("[data-preview]").forEach(button => {
+        button.addEventListener("click", () => {
+          const resource = resources[Number(button.dataset.preview)];
+          openResourcePreview(resource);
+        });
+      });
+    }
+
+
+    /* =========================================================
+       10. INDIVIDUAL RESOURCE CARD
+    ========================================================= */
+
+    function resourceHTML(resource) {
+      const file = resource.file || "";
+      const validFile = Boolean(file && file !== "#");
+      const index = (resource._index ?? 0);
+
+      return `
+        <div class="res-item">
+          <div class="res-info">
+            <i class="fa-solid ${getResourceIcon(resource.type || "PDF")}"></i>
+            <div>
+              <strong>${escapeHTML(resource.title)}</strong>
+              <small>
+                ${escapeHTML(resource.description || "Academic learning resource")}
+                ${resource.size ? " • " + escapeHTML(resource.size) : ""}
+                ${resource.examYear ? " • " + escapeHTML(resource.examYear) : ""}
+              </small>
+            </div>
+          </div>
+
+          <div class="res-actions">
+            ${validFile ? `
+              <button class="btn btn-outline sm" data-preview="${index}">
+                <i class="fa-solid fa-eye"></i> Preview
+              </button>
+              <a class="btn btn-primary sm" href="${escapeHTML(file)}" download>
+                <i class="fa-solid fa-download"></i> Download
+              </a>
+            ` : `
+              <span class="note-badge">File not uploaded</span>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+
+    /* =========================================================
+       11. RESOURCE PREVIEW
+    ========================================================= */
+
+    function openResourcePreview(resource) {
+      const file = resource.file || "";
+
+      elements.modalKicker.textContent = resource.type || "Academic Resource";
+      elements.modalTitle.textContent = resource.title;
+
+      if (file && /\.pdf($|[?#])/i.test(file)) {
+        elements.modalBody.innerHTML = `
+          <iframe
+            class="pdf-frame"
+            src="${escapeHTML(file)}#toolbar=1"
+            title="${escapeHTML(resource.title)}">
+          </iframe>
+        `;
+      } else if (file) {
+        elements.modalBody.innerHTML = `
+          <div class="preview-message">
+            <i class="fa-solid fa-file-arrow-down" style="font-size:2rem;color:var(--gold)"></i>
+            <p>This file type cannot be previewed in the built-in viewer.</p>
+            <a class="btn btn-primary" href="${escapeHTML(file)}" download style="margin-top:18px">
+              <i class="fa-solid fa-download"></i> Download File
+            </a>
+          </div>
+        `;
+      } else {
+        elements.modalBody.innerHTML = `
+          <div class="preview-message">
+            <i class="fa-solid fa-folder-open" style="font-size:2rem;color:var(--gold)"></i>
+            <p>This resource has not been uploaded yet.</p>
+          </div>
+        `;
+      }
+
+      elements.modal.classList.add("show");
       document.body.style.overflow = "hidden";
     }
 
     function closePreview() {
-      document.getElementById("previewModal").classList.remove("show");
+      elements.modal.classList.remove("show");
+      elements.modalBody.innerHTML = "";
       document.body.style.overflow = "";
     }
 
-    document.getElementById("previewModal").addEventListener("click", (event) => {
-      if (event.target.id === "previewModal") {
-        closePreview();
+    document.getElementById("closeModal").addEventListener("click", closePreview);
+
+    elements.modal.addEventListener("click", event => {
+      if (event.target === elements.modal) closePreview();
+    });
+
+    window.addEventListener("keydown", event => {
+      if (event.key === "Escape") closePreview();
+    });
+
+
+    /* =========================================================
+       12. SEARCH AND ACADEMIC YEAR FILTERS
+    ========================================================= */
+
+    elements.search.addEventListener("input", event => {
+      state.search = event.target.value.toLowerCase().trim();
+
+      if (!state.search) {
+        renderLibrary();
+        return;
+      }
+
+      state.year = null;
+      state.semester = null;
+      state.subject = null;
+
+      renderSearchResults();
+    });
+
+    function renderSearchResults() {
+      renderBreadcrumb();
+
+      elements.title.textContent = "Search Results";
+      elements.subtitle.textContent = "Matching subjects and academic resources.";
+
+      const results = getAllSubjects().filter(subject => {
+        if (state.filter !== "all" && subject.year !== state.filter) return false;
+
+        const subjectMatch = hasSearch([
+          subject.name,
+          subject.category,
+          subject.description,
+          subject.year,
+          subject.semesterLabel,
+          ...subject.topics
+        ].join(" "));
+
+        const resourceMatch = Object.values(subject.resources).some(list =>
+          list.some(resource => hasSearch(
+            resource.title + " " + (resource.description || "") + " " + (resource.examYear || "")
+          ))
+        );
+
+        return subjectMatch || resourceMatch;
+      });
+
+      elements.count.textContent = results.length + " Matching Subjects";
+
+      renderCards(results.map(subject => ({
+        title: subject.name,
+        description: subject.year + " • " + subject.semesterLabel + " • " + subject.description,
+        icon: subject.icon,
+        badge: subject.category,
+        meta1: subject.year + " – " + subject.semesterLabel,
+        meta2: getResourceCount(subject) + " Resources",
+        keywords: subject.name,
+        action: () => {
+          state.year = subject.year;
+          state.semester = subject.semester;
+          state.subject = subject.id;
+          elements.search.value = "";
+          state.search = "";
+          renderLibrary();
+        },
+        actionLabel: "Open Subject"
+      })));
+    }
+
+    document.querySelectorAll("[data-year]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-year]").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+
+        state.filter = button.dataset.year;
+
+        if (state.search) {
+          renderSearchResults();
+        } else {
+          state.year = state.filter === "all" ? null : state.filter;
+          state.semester = null;
+          state.subject = null;
+          renderLibrary();
+        }
+      });
+    });
+
+
+    /* =========================================================
+       13. SCROLL EFFECTS AND NAVIGATION
+    ========================================================= */
+
+    const progressBar = document.getElementById("progressBar");
+    const brandBar = document.getElementById("brandBar");
+    const cursorGlow = document.getElementById("cursorGlow");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+
+      progressBar.style.width = height > 0 ? (scrollTop / height) * 100 + "%" : "0%";
+      brandBar.classList.toggle("scrolled", scrollTop > 24);
+    });
+
+    if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      window.addEventListener("mousemove", event => {
+        cursorGlow.style.opacity = "1";
+        cursorGlow.style.left = event.clientX + "px";
+        cursorGlow.style.top = event.clientY + "px";
+      });
+
+      document.querySelectorAll(".surface").forEach(card => {
+        card.addEventListener("mousemove", event => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--x", event.clientX - rect.left + "px");
+          card.style.setProperty("--y", event.clientY - rect.top + "px");
+        });
+      });
+    }
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+
+      document.body.classList.toggle("menu-open", isOpen);
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 980) {
+        navLinks.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
       }
     });
 
-    window.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closePreview();
-      }
-    });
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
 
-if (menuToggle && navLinks) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
+    /* =========================================================
+       14. INITIALIZATION
+    ========================================================= */
 
-    document.body.classList.toggle("menu-open", isOpen);
-    menuToggle.setAttribute("aria-expanded", isOpen);
+    renderLibrary();
 
-    menuToggle.innerHTML = isOpen
-      ? '<i class="fa-solid fa-xmark"></i>'
-      : '<i class="fa-solid fa-bars"></i>';
-  });
-
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      document.body.classList.remove("menu-open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    });
-  });
-}
-
-window.addEventListener("resize", () => {
-  if (window.innerWidth > 980 && navLinks && menuToggle) {
-    navLinks.classList.remove("open");
-    document.body.classList.remove("menu-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-  }
-});
   </script>
 </body>
 
