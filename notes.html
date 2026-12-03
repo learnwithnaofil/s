@@ -1302,6 +1302,131 @@
         height: 68vh;
       }
     }
+
+    .page {
+      padding: calc(var(--nav-h) + 60px) 0 70px;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .52);
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -.05em;
+    }
+
+    .section-subtitle {
+      margin-top: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .assignments-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .assignment-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 290px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--paper);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .assignment-card h3 {
+      margin-top: 18px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      letter-spacing: -.04em;
+    }
+
+    .assignment-card p {
+      margin-top: 9px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: .9rem;
+    }
+
+    .assignment-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: auto;
+      padding-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-outline {
+      color: var(--ink);
+      background: rgba(255, 255, 255, .6);
+      border-color: var(--border);
+    }
+
+    .footer-text {
+      padding: 30px 0 40px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    @media (max-width: 1120px) {
+      .assignments-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+
+      .assignments-grid,
+      .assignment-actions {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -1484,7 +1609,71 @@
             <div class="path-step"><strong>06</strong><span>TY – Semester VI</span></div>
           </div>
         </div>
+        <main class="page">
+          <div class="container">
+            <div class="section-head">
+              <div class="kicker">B.Sc. IT Assignments</div>
+              <h1>Semester-wise assignment PDFs.</h1>
+              <p class="section-subtitle">
+                Open or download the assignment document for your semester. Each PDF includes subject-wise questions,
+                submission guidelines and formatting requirements.
+              </p>
+            </div>
 
+            <div class="assignments-grid" id="assignmentsGrid"></div>
+          </div>
+        </main>
+
+        <footer class="container footer-text">
+          © <span id="year"></span> LearnWithNaofil — Semester Assignments
+        </footer>
+
+        <script>
+          const BASE = "assets/templates/";
+
+          const assignments = [
+            {
+              semester: "I",
+              year: "FY",
+              file: "SEM I.pdf"
+            },
+            {
+              semester: "II",
+              year: "FY",
+              file: "SEM II.pdf"
+            },
+            {
+              semester: "III",
+              year: "SY",
+              file: "SEM III.pdf"
+            },
+            {
+              semester: "IV",
+              year: "SY",
+              file: "SEM IV.pdf"
+            }
+          ];
+
+          document.getElementById("assignmentsGrid").innerHTML = assignments.map((a) => `
+      <article class="assignment-card">
+        <div class="kicker">Semester ${a.semester}</div>
+        <h3>Semester ${a.semester} Assignments</h3>
+        <p>Assignment document for Semester ${a.semester} B.Sc. IT students. Open the PDF to view questions and submission requirements.</p>
+
+        <div class="assignment-actions">
+          <a class="btn btn-primary" href="${BASE}${encodeURIComponent(a.file)}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-eye"></i> View
+          </a>
+
+          <a class="btn btn-outline" href="${BASE}${encodeURIComponent(a.file)}" download>
+            <i class="fa-solid fa-download"></i> Download
+          </a>
+        </div>
+      </article>
+    `).join("");
+
+          document.getElementById("year").textContent = new Date().getFullYear();
+        </script>
         <p class="footer-text">
           © <span id="year"></span> LearnWithNaofil — B.Sc. IT Academic Library
         </p>
